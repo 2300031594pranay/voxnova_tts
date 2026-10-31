@@ -12,6 +12,11 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { AppShell } from "@/components/voxnova/AppShell";
+import { Toaster } from "@/components/ui/sonner";
+
+// Applied before first paint so the dark-first theme never flashes.
+const THEME_INIT = `(function(){try{var t=localStorage.getItem("voxnova-theme");var d=t?t==="dark":true;var r=document.documentElement;r.classList.toggle("dark",d);r.classList.toggle("light",!d);var s=JSON.parse(localStorage.getItem("voxnova-display")||"{}");if(typeof s.textScale==="number")r.style.setProperty("--text-scale",String(s.textScale));if(s.highContrast)r.classList.add("high-contrast");if(s.reduceMotion)r.classList.add("reduce-motion");}catch(e){document.documentElement.classList.add("dark");}})()`;
 
 function NotFoundComponent() {
   return (
