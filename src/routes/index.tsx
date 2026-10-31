@@ -1,11 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { Brain, Languages, Pencil, RefreshCw, Sparkles, Volume2, X, FileText } from "lucide-react";
+import { useRef, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { Copy, Check, Languages, Loader2, Pencil, RefreshCw, Sparkles, Volume2, X, FileText, Upload } from "lucide-react";
 import { SiteHeader } from "@/components/tespa/SiteHeader";
 import { Waveform } from "@/components/tespa/Waveform";
 import { AudioPlayer } from "@/components/tespa/AudioPlayer";
 import { VoicePanel } from "@/components/tespa/VoicePanel";
-import { Btn, Panel, Stat } from "@/components/tespa/ui";
+import { EmotionPanel } from "@/components/tespa/EmotionPanel";
+import { Btn, Panel } from "@/components/tespa/ui";
+import { analyzeText, synthesizeSpeech, type Analysis } from "@/lib/speech.functions";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -27,13 +30,89 @@ const MAX = 5000;
 function Index() {
   const [text, setText] = useState("");
   const [lang, setLang] = useState<(typeof LANGS)[number]>("English");
+  const [analysis, setAnalysis] = useState<Analysis | null>(null);
   const [translation, setTranslation] = useState("");
   const [editing, setEditing] = useState(false);
-  const [notice, setNotice] = useState("");
-  const [audio] = useState<string | null>(null);
+  const [audio, setAudio] = useState<string | null>(null);
+  const [stage, setStage] = useState<"" | "analyzing" | "speaking">("");
+  const [error, setError] = useState("");
+  const [copied, setCopied] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const analyzeFn = useServerFn(analyzeText);
+  const synthFn = useServerFn(synthesizeSpeech);
 
-  const generate = () =>
-    setNotice("The speech engine isn't connected yet. Language detection, translation, emotion analysis and voice generation will be switched on in the next step.");
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  const busy = stage !== "";
+
+  const handleFile = async (f: File) => {
+    setError("");
+    try {
+      const name = f.name.toLowerCase();
+      let content = "";
+      if (name.endsWith(".docx")) {
+        const { extractRawText } = await import("mammoth/mammoth.browser");
+        content = (await extractRawText({ arrayBuffer: await f.arrayBuffer() })).value;
+      } else if (name.endsWith(".txt") || f.type.startsWith("text/")) {
+        content = await f.text();
+      } else {
+        setError("Only .txt and .docx files are supported.");
+        return;
+      }
+      content = content.trim();
+      if (!content) {
+        setError("That file didn't contain any readable text.");
+        return;
+      }
+      setText(content.slice(0, MAX));
+      if (content.length > MAX) setError(`The file was longer than ${MAX} characters; the extra text was removed.`);
+    } catch {
+      setError("Couldn't read that file. Please try a different one.");
+    }
+  };
+
+  const runAnalysis = async (): Promise<Analysis | null> => {
+    const trimmed = text.trim();
+    if (!trimmed) {
+      setError("Please enter some text first.");
+      return null;
+    }
+    setError("");
+    setStage("analyzing");
+    try {
+      const a = await analyzeFn({ data: { text: trimmed, targetLang: lang } });
+      setAnalysis(a);
+      setTranslation(a.translation);
+      setEditing(false);
+      return a;
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Analysis failed. Please try again.");
+      return null;
+    } finally {
+      setStage("");
+    }
+  };
+
+  const generate = async () => {
+    const a = await runAnalysis();
+    if (!a) return;
+    const speakText = a.translation.trim() || text.trim();
+    setStage("speaking");
+    try {
+      const s = await synthFn({ data: { text: speakText } });
+      setAudio(`data:${s.mimeType};base64,${s.audioBase64}`);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Speech generation failed. Please try again.");
+    } finally {
+      setStage("");
+    }
+  };
+
+  const copyTranslation = async () => {
+    if (!translation) return;
+    await navigator.clipboard.writeText(translation);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
 
   return (
     <div className="min-h-screen">
@@ -63,12 +142,23 @@ function Index() {
               <textarea
                 id="tts-input" value={text} maxLength={MAX} rows={8}
                 onChange={(e) => setText(e.target.value)}
-                placeholder="Enter or paste your text here..."
+                placeholder="Enter or paste your text here... (English, Telugu, Hindi, or mixed)"
                 className="w-full resize-y rounded-xl border bg-background/70 p-4 text-base outline-none transition focus:ring-2 focus:ring-ring"
               />
-              <div className="mt-2 flex items-center justify-between text-xs text-muted-foreground">
-                <span aria-live="polite">{text.length} / {MAX} characters</span>
-                <Btn variant="ghost" className="px-2 py-1" onClick={() => setText("")} disabled={!text}><X className="h-3.5 w-3.5" />Clear</Btn>
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+                <span aria-live="polite">{words} words · {text.length} / {MAX} characters</span>
+                <div className="flex gap-1">
+                  <input
+                    ref={fileRef} type="file" accept=".txt,.docx,text/plain" className="hidden"
+                    onChange={(e) => { const f = e.target.files?.[0]; if (f) void handleFile(f); e.target.value = ""; }}
+                  />
+                  <Btn variant="ghost" className="px-2 py-1" onClick={() => fileRef.current?.click()} disabled={busy}>
+                    <Upload className="h-3.5 w-3.5" />Upload .txt / .docx
+                  </Btn>
+                  <Btn variant="ghost" className="px-2 py-1" onClick={() => setText("")} disabled={!text || busy}>
+                    <X className="h-3.5 w-3.5" />Clear
+                  </Btn>
+                </div>
               </div>
               <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
                 <label className="flex-1 text-sm font-medium">
@@ -80,17 +170,20 @@ function Index() {
                     {LANGS.map((l) => <option key={l}>{l}</option>)}
                   </select>
                 </label>
-                <Btn variant="primary" className="py-3 sm:px-6" disabled={!text.trim()} onClick={generate}>
-                  <Volume2 className="h-4 w-4" />Generate Speech
+                <Btn variant="primary" className="py-3 sm:px-6" disabled={!text.trim() || busy} onClick={generate}>
+                  {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Volume2 className="h-4 w-4" />}
+                  {stage === "analyzing" ? "Analyzing..." : stage === "speaking" ? "Generating speech..." : "Generate Speech"}
                 </Btn>
               </div>
-              {notice && <p role="status" className="mt-4 rounded-xl bg-accent/60 p-3 text-sm text-accent-foreground">{notice}</p>}
+              {error && <p role="alert" className="mt-4 rounded-xl bg-destructive/10 p-3 text-sm text-destructive">{error}</p>}
             </Panel>
 
             <Panel title="Translation Preview" icon={<Languages className="h-4 w-4" />}>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <div className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Original</div>
+                  <div className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                    Original{analysis ? ` (${analysis.detectedLanguage})` : ""}
+                  </div>
                   <div className="min-h-24 whitespace-pre-wrap rounded-xl border bg-background/60 p-3 text-sm">{text || <span className="text-muted-foreground">Your text appears here.</span>}</div>
                 </div>
                 <div>
@@ -104,24 +197,21 @@ function Index() {
                 </div>
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
-                <Btn onClick={() => setEditing((e) => !e)} disabled={!translation && !editing}><Pencil className="h-4 w-4" />{editing ? "Done editing" : "Edit Translation"}</Btn>
-                <Btn disabled={!text.trim()} onClick={generate}><RefreshCw className="h-4 w-4" />Regenerate Translation</Btn>
+                <Btn onClick={() => setEditing((e) => !e)} disabled={(!translation && !editing) || busy}><Pencil className="h-4 w-4" />{editing ? "Done editing" : "Edit Translation"}</Btn>
+                <Btn onClick={copyTranslation} disabled={!translation || busy}>
+                  {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}{copied ? "Copied" : "Copy"}
+                </Btn>
+                <Btn disabled={!text.trim() || busy} onClick={runAnalysis}>
+                  {stage === "analyzing" ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}Regenerate Translation
+                </Btn>
               </div>
             </Panel>
           </div>
 
           <div className="space-y-6 lg:col-span-2">
-            <Panel title="Analysis" icon={<Brain className="h-4 w-4" />}>
-              <div className="grid grid-cols-2 gap-3">
-                <Stat label="Detected input language" value="—" />
-                <Stat label="Output language" value={lang} />
-                <Stat label="Detected emotion" value="—" />
-                <Stat label="Emotion confidence" value="—" />
-                <Stat label="Language confidence" value="—" />
-              </div>
-            </Panel>
+            <EmotionPanel analysis={analysis} targetLang={lang} />
             <Panel title="Audio Output" icon={<Volume2 className="h-4 w-4" />}>
-              <AudioPlayer src={audio} onRegenerate={generate} />
+              <AudioPlayer src={audio} onRegenerate={generate} busy={busy} />
             </Panel>
             <VoicePanel />
           </div>
