@@ -57,7 +57,7 @@ export function StudioAudioPlayer({ src, stage, language, emotion, voice, onRege
       {busy || (src && !ready && !error) ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : ready && !playing ? <Check className="h-3.5 w-3.5" /> : <span className="player-status-dot" />}
       {status}
     </div>
-    <audio ref={audioRef} crossOrigin="anonymous" preload="metadata"
+    <audio key={src ?? "empty"} ref={audioRef} crossOrigin="anonymous" preload="metadata"
       onPlay={() => { setPlaying(true); setEnded(false); }} onPause={() => setPlaying(false)}
       onEnded={() => { setPlaying(false); setEnded(true); }}
       onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)}
@@ -72,7 +72,7 @@ export function StudioAudioPlayer({ src, stage, language, emotion, voice, onRege
         <AudioLines className={busy ? "h-14 w-14 animate-pulse-soft" : "h-14 w-14"} />
         <span>{busy ? "PROCESSING" : src ? "DECODING AUDIO" : "NO AUDIO YET"}</span>
       </div>}
-      <div className="player-frequency"><LiveAudioSignal audioRef={audioRef} active={playing && !busy} disposeOnUnmount className="h-7 w-full" /></div>
+      <div className="player-frequency"><LiveAudioSignal key={src ?? "empty"} audioRef={audioRef} active={playing && !busy} disposeOnUnmount className="h-7 w-full" /></div>
     </div>
     <div className="flex items-center justify-between text-xs tabular-nums text-muted-foreground"><span>{fmt(time)}</span><span>{duration ? fmt(duration) : "—:—"}</span></div>
     <div className="player-controls">
