@@ -1,19 +1,22 @@
 import { useEffect, useRef, useState } from "react";
-import { Download, Pause, Play, RefreshCw, Volume2 } from "lucide-react";
+import { Download, Loader2, Pause, Play, RefreshCw, Volume2 } from "lucide-react";
 import { Btn } from "./ui";
 import { Waveform } from "./Waveform";
 
 const fmt = (s: number) => (isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "0:00");
+const SPEEDS = [0.75, 1, 1.25, 1.5, 2];
 
-export function AudioPlayer({ src, onRegenerate }: { src: string | null; onRegenerate?: () => void }) {
+export function AudioPlayer({ src, onRegenerate, busy }: { src: string | null; onRegenerate?: () => void; busy?: boolean }) {
   const ref = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
   const [t, setT] = useState(0);
   const [d, setD] = useState(0);
   const [vol, setVol] = useState(0.9);
+  const [speed, setSpeed] = useState(1);
 
   useEffect(() => { setPlaying(false); setT(0); }, [src]);
   useEffect(() => { if (ref.current) ref.current.volume = vol; }, [vol]);
+  useEffect(() => { if (ref.current) ref.current.playbackRate = speed; }, [speed, src]);
 
   const toggle = () => {
     const a = ref.current; if (!a || !src) return;
@@ -31,7 +34,12 @@ export function AudioPlayer({ src, onRegenerate }: { src: string | null; onRegen
         />
       )}
       <Waveform active={playing} className="mb-4" />
-      {!src && <p className="mb-4 text-center text-sm text-muted-foreground">No audio generated yet.</p>}
+      {!src && !busy && <p className="mb-4 text-center text-sm text-muted-foreground">No audio generated yet.</p>}
+      {busy && (
+        <p className="mb-4 flex items-center justify-center gap-2 text-center text-sm text-muted-foreground" role="status">
+          <Loader2 className="h-4 w-4 animate-spin" />Working on it...
+        </p>
+      )}
       <div className="flex items-center gap-3">
         <button
           onClick={toggle} disabled={!src} aria-label={playing ? "Pause" : "Play"}
@@ -47,20 +55,31 @@ export function AudioPlayer({ src, onRegenerate }: { src: string | null; onRegen
         />
         <span className="w-10 text-xs tabular-nums text-muted-foreground">{fmt(d)}</span>
       </div>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="mt-4 flex flex-wrap items-center gap-3">
         <label className="flex items-center gap-2 text-sm text-muted-foreground">
           <Volume2 className="h-4 w-4" />
-          <input type="range" min={0} max={1} step={0.05} value={vol} onChange={(e) => setVol(+e.target.value)} aria-label="Volume" className="w-28 accent-primary" />
+          <input type="range" min={0} max={1} step={0.05} value={vol} onChange={(e) => setVol(+e.target.value)} aria-label="Volume" className="w-24 accent-primary" />
         </label>
-        <div className="flex gap-2">
-          <Btn onClick={onRegenerate} disabled={!src}><RefreshCw className="h-4 w-4" />Regenerate</Btn>
-          <a
-            href={src ?? undefined} download="voxnova-speech.mp3" aria-disabled={!src}
-            className={`inline-flex items-center gap-2 rounded-xl border bg-card px-4 py-2 text-sm font-semibold hover:bg-secondary ${!src ? "pointer-events-none opacity-50" : ""}`}
+        <label className="flex items-center gap-2 text-sm text-muted-foreground">
+          Speed
+          <select
+            value={speed} onChange={(e) => setSpeed(+e.target.value)} disabled={!src} aria-label="Playback speed"
+            className="rounded-lg border bg-background/70 px-2 py-1 text-sm outline-none focus:ring-2 focus:ring-ring disabled:opacity-50"
           >
-            <Download className="h-4 w-4" />Download
-          </a>
-        </div>
+            {SPEEDS.map((s) => <option key={s} value={s}>{s}×</option>)}
+          </select>
+        </label>
+      </div>
+      <div className="mt-4 flex flex-wrap items-center justify-end gap-2">
+        <Btn onClick={onRegenerate} disabled={!src || busy}>
+          {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}Regenerate
+        </Btn>
+        <a
+          href={src ?? undefined} download="voxnova-speech.mp3" aria-disabled={!src}
+          className={`inline-flex items-center gap-2 rounded-xl border bg-card px-4 py-2 text-sm font-semibold hover:bg-secondary ${!src ? "pointer-events-none opacity-50" : ""}`}
+        >
+          <Download className="h-4 w-4" />Download MP3
+        </a>
       </div>
     </div>
   );
