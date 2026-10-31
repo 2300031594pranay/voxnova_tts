@@ -10,9 +10,9 @@ import { Btn, Panel, Stat } from "@/components/tespa/ui";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "TESPA — Expressive Multilingual Text-to-Speech" },
-      { name: "description", content: "Transform text into expressive multilingual speech in English, Telugu and Hindi with intelligent translation and personalized voices." },
-      { property: "og:title", content: "TESPA — Give Your Words a Voice" },
+      { title: "VOXNOVA — Next-Generation Intelligent Speech System" },
+      { name: "description", content: "VOXNOVA, the Voice Experience and Language Intelligence Assistant, transforms text into expressive multilingual speech in English, Telugu and Hindi." },
+      { property: "og:title", content: "VOXNOVA — Give Your Words a Voice" },
       { property: "og:description", content: "AI-powered expressive multilingual text-to-speech for enhanced digital accessibility." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -48,7 +48,7 @@ function Index() {
               Give Your Words <span className="text-gradient">a Voice</span>
             </h1>
             <p className="mt-4 max-w-lg text-lg text-muted-foreground">
-              Transform text into expressive multilingual speech with intelligent translation and personalized voices.
+              VOXNOVA — Voice Experience and Language Intelligence Assistant. A Next-Generation Intelligent Speech System that transforms text into expressive multilingual speech with intelligent translation and personalized voices.
             </p>
           </div>
           <div className="glass-card animate-rise p-8">

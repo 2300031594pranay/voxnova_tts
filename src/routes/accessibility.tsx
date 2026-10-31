@@ -4,9 +4,9 @@ import { SiteHeader } from "@/components/tespa/SiteHeader";
 export const Route = createFileRoute("/accessibility")({
   head: () => ({
     meta: [
-      { title: "Accessibility — TESPA" },
-      { name: "description", content: "How TESPA supports keyboard users, screen readers and multilingual listeners." },
-      { property: "og:title", content: "Accessibility at TESPA" },
+      { title: "Accessibility — VOXNOVA" },
+      { name: "description", content: "How VOXNOVA supports keyboard users, screen readers and multilingual listeners." },
+      { property: "og:title", content: "Accessibility at VOXNOVA" },
       { property: "og:description", content: "Keyboard support, screen-reader labels and multilingual speech for everyone." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -28,7 +28,7 @@ function Access() {
       <SiteHeader />
       <main className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
         <h1 className="text-4xl font-bold">Accessibility</h1>
-        <p className="mt-4 text-lg text-muted-foreground">TESPA is built so that everyone can hear the written word.</p>
+        <p className="mt-4 text-lg text-muted-foreground">VOXNOVA is built so that everyone can hear the written word.</p>
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
           {items.map(([t, d]) => (
             <div key={t} className="glass-card p-5">
