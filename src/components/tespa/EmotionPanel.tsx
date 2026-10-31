@@ -2,6 +2,7 @@ import { Brain } from "lucide-react";
 import { Panel, Stat } from "./ui";
 import type { Analysis } from "@/lib/speech.functions";
 import { motion } from "motion/react";
+import { emotionMotion } from "@/lib/emotion-motion";
 
 export function EmotionPanel({ analysis, targetLang }: { analysis: Analysis | null; targetLang: string }) {
   const pct = analysis ? Math.round(analysis.emotionConfidence * 100) : 0;
@@ -18,7 +19,7 @@ export function EmotionPanel({ analysis, targetLang }: { analysis: Analysis | nu
       </div>
       {analysis ? (
         <>
-          <div className="emotion-signal mt-4" data-emotion={analysis.emotion.toLowerCase()} aria-hidden="true">
+          <div className="emotion-signal mt-4" data-emotion={emotionMotion(analysis.emotion)} aria-hidden="true">
             {Array.from({ length: 24 }, (_, i) => <span key={i} style={{ animationDelay: `${i * 0.055}s`, height: `${20 + Math.abs(Math.sin(i * 0.65)) * 70}%` }} />)}
           </div>
           <div className="mt-4">

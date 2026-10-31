@@ -220,16 +220,17 @@
   --gradient-aurora: linear-gradient(115deg, transparent 10%, color-mix(in oklch, var(--primary) 10%, transparent) 40%, color-mix(in oklch, var(--cyan) 7%, transparent) 70%, transparent);
 }
 .brand-intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--intro-background); color: var(--intro-foreground); overflow: hidden; }
-.intro-signal { position: absolute; inset: 4% -8%; }
+.intro-signal { position: absolute; inset: 4% -8%; pointer-events: none; }
 .intro-identity { position: relative; text-align: center; width: min(90%, 800px); }
 .intro-title { display: flex; justify-content: center; font-size: 5rem; line-height: 1.2; font-weight: 700; }
 .intro-title span { background: linear-gradient(150deg, var(--intro-foreground), var(--intro-luminous) 60%, var(--primary)); background-clip: text; color: transparent; }
-.intro-fullform { margin: 1.5rem auto 0; max-width: 34rem; font-size: 1rem; color: var(--intro-muted); }
+.intro-fullform { margin: 1.5rem auto 0; max-width: 34rem; font-size: 1rem; color: var(--intro-muted); text-shadow: 0 1px 8px var(--intro-background); }
 .intro-tagline { margin-top: 1rem; font-size: 0.75rem; color: var(--intro-luminous); }
 .intro-skip { position: absolute; right: 1.5rem; bottom: 1.5rem; color: var(--intro-muted); }
 .dashboard-hero { min-height: 480px; }
 .hero-signal { opacity: 0.55; transform: translateX(22%); }
 .dashboard-hero::before { content: ""; position: absolute; inset: -20%; background: var(--gradient-aurora); animation: aurora-drift 20s ease-in-out infinite alternate; pointer-events: none; }
+.dashboard-hero::after { content: ""; position: absolute; inset: 0; opacity: 0.13; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 48px 48px; pointer-events: none; mask-image: linear-gradient(90deg, transparent, currentColor); }
 .dashboard-hero > div { max-width: 38rem; }
 .animated-gradient-text { background-size: 200% 100%; animation: gradient-flow 7s ease infinite; }
 .button-shimmer { background: linear-gradient(110deg, transparent, var(--shimmer-highlight), transparent); transform: translateX(-100%); animation: button-sweep 5s ease infinite; }
