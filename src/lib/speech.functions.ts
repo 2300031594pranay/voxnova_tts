@@ -23,7 +23,7 @@ const analyzeInput = z.object({
 });
 
 export const analyzeText = createServerFn({ method: "POST" })
-  .inputValidator((data: unknown) => analyzeInput.parse(data))
+  .validator((data: unknown) => analyzeInput.parse(data))
   .handler(async ({ data }) => {
     const [{ streamText, Output }, { createLovableGatewayProvider }] = await Promise.all([
       import("ai"),
@@ -67,7 +67,7 @@ const synthInput = z.object({
 const DEFAULT_VOICE_ID = "EXAVITQu4vr4xnSDxMaL"; // Sarah — multilingual
 
 export const synthesizeSpeech = createServerFn({ method: "POST" })
-  .inputValidator((data: unknown) => synthInput.parse(data))
+  .validator((data: unknown) => synthInput.parse(data))
   .handler(async ({ data }) => {
     const apiKey = process.env["ELEVENLABS_API_KEY"];
     if (!apiKey) {
