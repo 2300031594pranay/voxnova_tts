@@ -43,7 +43,7 @@ export function AudioPlayer({ src, onRegenerate, busy }: { src: string | null; o
           className="mb-4"
         />
       ) : (
-        <Waveform active={busy} className="mb-4" />
+        <Waveform active={!!busy} className="mb-4" />
       )}
       {!src && !busy && <p className="mb-4 text-center text-sm text-muted-foreground">No audio generated yet.</p>}
       {busy && (
