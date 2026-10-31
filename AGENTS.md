@@ -13,3 +13,5 @@
 
 - All FastAPI backend HTTP calls go through `src/lib/api.ts`; UI components never call `fetch` directly. `src/lib/speech-service.ts` chooses the backend when `VITE_API_BASE_URL` is set, otherwise the built-in engine (`src/lib/speech.functions.ts`), so the app runs with or without the backend.
 - No API keys or secrets in frontend code; credentials stay in server-side env vars only.
+- Motion is scoped through the shared MotionSystem, respecting both OS and display settings; the session-only intro lives outside route transitions to avoid navigation replays.
+- Decorative brand signals use SignalCanvas; live playback and microphone visualization use Web Audio in LiveAudioSignal, with cached media-element graphs to preserve playback across pause/resume.

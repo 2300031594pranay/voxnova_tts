@@ -3,10 +3,12 @@ import { AudioLines } from "lucide-react";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AppSidebar } from "./AppSidebar";
+import { BrandIntro } from "./BrandIntro";
+import { MotionSystem, PageTransition } from "./MotionSystem";
 
 export function AppShell({ children }: { children: ReactNode }) {
   return (
-    <TooltipProvider delayDuration={300}>
+    <MotionSystem><BrandIntro /><TooltipProvider delayDuration={300}>
       <SidebarProvider>
         <div className="flex min-h-screen w-full">
           <AppSidebar />
@@ -17,10 +19,10 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <AudioLines className="h-4 w-4 text-primary" /> VOXNOVA
               </span>
             </header>
-            <main className="min-w-0 flex-1">{children}</main>
+            <main className="min-w-0 flex-1"><PageTransition>{children}</PageTransition></main>
           </div>
         </div>
       </SidebarProvider>
-    </TooltipProvider>
+    </TooltipProvider></MotionSystem>
   );
 }

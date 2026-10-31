@@ -1,5 +1,12 @@
 # VOXNOVA Roadmap
 
+## Cinematic motion overhaul
+- [ ] Session-only cinematic brand intro and reduced-motion alternative
+- [ ] Shared page/scroll/navigation/control motion and animated dashboard signal
+- [ ] Real playback frequency signal, emotion/translation/generation animation
+- [ ] Microphone amplitude, duration, stop/cancel and preview transitions
+- [ ] Desktop/mobile, theme, reduced-motion and real-flow verification
+
 ## Phase 1 — Core engine (done)
 - [x] Link ElevenLabs connection
 - [x] Server functions: analyze text (language detect, translate, emotion) via Lovable AI; synthesize speech via ElevenLabs
