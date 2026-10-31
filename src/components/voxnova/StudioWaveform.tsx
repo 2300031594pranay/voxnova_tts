@@ -17,6 +17,10 @@ export function StudioWaveform({ src, audioRef, progress, onReady, onError }: {
     const element = container.current;
     const audio = audioRef.current;
     if (!element || !audio) return;
+    // The previous WaveSurfer owns its Blob URL and revokes it on destroy.
+    // Clear it before the next instance can auto-load that now-invalid URL.
+    audio.removeAttribute("src");
+    audio.load();
     let wave: WaveSurfer | undefined;
     const abort = new AbortController();
     const initialize = async () => {
@@ -45,7 +49,7 @@ export function StudioWaveform({ src, audioRef, progress, onReady, onError }: {
       }
     };
     void initialize();
-    return () => { abort.abort(); audio.pause(); wave?.destroy(); };
+    return () => { abort.abort(); audio.pause(); wave?.destroy(); audio.removeAttribute("src"); audio.load(); };
   }, [src, audioRef]);
 
   return <div ref={container} className="studio-waveform" role="slider" aria-label="Seek audio"
