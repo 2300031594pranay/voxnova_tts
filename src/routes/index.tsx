@@ -57,19 +57,27 @@ function Dashboard() {
             VOXNOVA — Voice Experience and Language Intelligence Assistant. Expressive multilingual speech with intelligent translation and personalized voices.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Button asChild className="h-auto bg-gradient-primary px-5 py-3 shadow-glow"><Link
+            <Button asChild className="dashboard-glass-cta h-auto bg-gradient-primary px-5 py-3 shadow-glow"><Link
               to="/studio"
               className="inline-flex items-center gap-2 rounded-xl bg-gradient-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-glow transition hover:brightness-110"
             >
               <Volume2 className="h-4 w-4" /> Open Speech Studio
             </Link></Button>
-            <Button asChild variant="outline" className="h-auto px-5 py-3"><Link to="/about">
+            <Button asChild variant="outline" className="dashboard-glass-cta h-auto px-5 py-3"><Link to="/about">
               How it works <ArrowRight className="h-4 w-4" />
             </Link></Button>
           </div>
         </div>
         <div className="dashboard-hero-wave relative z-10 min-w-0" aria-hidden="true">
           <SignalCanvas className="hero-signal pointer-events-none h-full w-full" />
+          <LiquidGlass radius={18} scale={20} aberration={2} bevelDepth={12} frost={0.5} tint={0.1}
+            className="dashboard-floating-glass dashboard-floating-glass-one pointer-events-none absolute" >
+            <AudioLines className="h-6 w-6 text-cyan" />
+          </LiquidGlass>
+          <LiquidGlass radius={16} scale={18} aberration={2} bevelDepth={10} frost={0.5} tint={0.1}
+            className="dashboard-floating-glass dashboard-floating-glass-two pointer-events-none absolute" >
+            <Mic2 className="h-5 w-5 text-primary" />
+          </LiquidGlass>
         </div>
       </section>
 
