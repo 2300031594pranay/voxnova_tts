@@ -1,6 +1,7 @@
 # VOXNOVA Roadmap
 
 ## Dashboard Liquid Glass
+- [x] Correct full-width layout, seamless background, separate waveform column and restrained card borders; verify responsive navigation
 - [x] Integrate Aceternity glass on homepage hero and selected cards only
 - [x] Verify desktop/mobile, navigation and unchanged Studio
 

@@ -292,16 +292,34 @@
 
 /* Dashboard-only Aceternity surfaces. Shared cards and other routes are untouched. */
 .dashboard-liquid {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100vh - 3rem);
+  background: var(--background);
+  container-type: inline-size;
   --dashboard-glass-body: color-mix(in oklch, var(--secondary) calc(var(--liquid-tint, 0.12) * 100%), transparent);
-  --dashboard-glass-rim: linear-gradient(125deg, color-mix(in oklch, var(--foreground) 38%, transparent), color-mix(in oklch, var(--primary) 45%, transparent) 35%, color-mix(in oklch, var(--cyan) 30%, transparent) 75%, color-mix(in oklch, var(--foreground) 18%, transparent));
-  --dashboard-glass-shadow: inset 0 1px 0 color-mix(in oklch, var(--foreground) 15%, transparent), inset 0 -1px 0 color-mix(in oklch, var(--cyan) 14%, transparent), var(--shadow-soft);
+  --dashboard-glass-rim: linear-gradient(125deg, color-mix(in oklch, var(--foreground) 12%, transparent), color-mix(in oklch, var(--primary) 15%, transparent) 35%, color-mix(in oklch, var(--cyan) 12%, transparent) 75%, color-mix(in oklch, var(--foreground) 8%, transparent));
+  --dashboard-glass-shadow: inset 0 1px 0 color-mix(in oklch, var(--foreground) 6%, transparent), var(--shadow-soft);
 }
+.dashboard-liquid::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at 25% 12%, color-mix(in oklch, var(--primary) 7%, transparent), transparent 55%), radial-gradient(ellipse at 85% 25%, color-mix(in oklch, var(--cyan) 5%, transparent), transparent 60%); }
+.dashboard-liquid .dashboard-hero { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 24px; min-height: 0; padding: 40px 0 28px; }
+.dashboard-liquid .dashboard-hero::before, .dashboard-liquid .dashboard-hero::after { display: none; }
+.dashboard-liquid .dashboard-hero > div { max-width: none; }
+.dashboard-liquid .dashboard-hero-wave { height: 180px; overflow: hidden; }
+.dashboard-liquid .hero-signal { transform: none; opacity: 0.55; }
+.dashboard-liquid .dashboard-headline { font-size: 2rem; }
+.dashboard-liquid .dashboard-hero-copy > p:not(.font-display) { font-size: 1rem; line-height: 1.7; }
+@container (min-width: 560px) { .dashboard-liquid .dashboard-hero { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; padding: 40px 0 32px; } .dashboard-liquid .dashboard-hero-wave { height: 280px; } }
+@container (min-width: 680px) { .dashboard-liquid .dashboard-hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; padding: 48px 0 40px; } .dashboard-liquid .dashboard-hero-wave { height: 320px; } .dashboard-liquid .dashboard-headline { font-size: 2.25rem; } }
+@container (min-width: 1000px) { .dashboard-liquid .dashboard-hero { gap: 48px; } .dashboard-liquid .dashboard-headline { font-size: 3rem; } .dashboard-liquid .dashboard-hero-wave { height: 360px; } }
 .dashboard-liquid .dashboard-liquid-surface { isolation: isolate; }
 .dashboard-liquid .dashboard-liquid-surface::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: var(--dashboard-glass-rim); mask: linear-gradient(var(--foreground) 0 0) content-box, linear-gradient(var(--foreground) 0 0); mask-composite: exclude; pointer-events: none; }
 .dashboard-liquid .dashboard-liquid-surface[data-glass-mode="simple"] { background-color: var(--card) !important; }
-.dashboard-liquid .dashboard-liquid-hero { max-width: none; box-shadow: inset 0 1px 0 color-mix(in oklch, var(--cyan) 22%, transparent), inset 0 -1px 0 color-mix(in oklch, var(--primary) 24%, transparent); }
+.dashboard-liquid .dashboard-liquid-hero { max-width: none; box-shadow: none; mask-image: radial-gradient(ellipse at center, var(--foreground) 30%, transparent 75%); }
 .dashboard-liquid .dashboard-liquid-hero::before { display: none; }
 .dashboard-liquid .dashboard-liquid-card { box-shadow: var(--dashboard-glass-shadow); transition: box-shadow 250ms ease; }
 .dashboard-liquid .dashboard-liquid-card:hover { box-shadow: var(--dashboard-glass-shadow), var(--shadow-glow); }
 .dashboard-liquid .dashboard-liquid-card > :not([aria-hidden]) { position: relative; z-index: 1; }
+.dashboard-liquid .glass-card { border-color: color-mix(in oklch, var(--foreground) 7%, transparent); box-shadow: none; }
+.dashboard-liquid [aria-label="Dashboard overview"] > * { min-width: 0; }
 @media (prefers-reduced-transparency: reduce) { .dashboard-liquid .dashboard-liquid-surface { background-color: var(--card) !important; } }
