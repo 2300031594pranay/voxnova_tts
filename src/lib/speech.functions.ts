@@ -69,7 +69,7 @@ const DEFAULT_VOICE_ID = "EXAVITQu4vr4xnSDxMaL"; // Sarah — multilingual
 export const synthesizeSpeech = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => synthInput.parse(data))
   .handler(async ({ data }) => {
-    const apiKey = process.env.ELEVENLABS_API_KEY;
+    const apiKey = process.env["ELEVENLABS_API_KEY"];
     if (!apiKey) {
       throw new Error("The voice service is not connected to this app yet.");
     }

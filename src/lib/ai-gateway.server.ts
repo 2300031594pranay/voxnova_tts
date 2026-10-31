@@ -19,7 +19,7 @@ export function createLovableAiGatewayRunIdFetch(initialRunId?: string) {
 }
 
 export function createLovableGatewayProvider() {
-  const apiKey = process.env.LOVABLE_API_KEY;
+  const apiKey = process.env["LOVABLE_API_KEY"];
   if (!apiKey) {
     throw new Error("The AI service is not configured for this app yet.");
   }
