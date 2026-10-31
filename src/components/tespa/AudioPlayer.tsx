@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { Download, Loader2, Pause, Play, RefreshCw, Volume2 } from "lucide-react";
+import { Download, Link2, Loader2, Pause, Play, RefreshCw, Volume2 } from "lucide-react";
+import { toast } from "sonner";
 import { Btn } from "./ui";
 import { Waveform } from "./Waveform";
+import { AudioWaveform } from "@/components/voxnova/AudioWaveform";
 
 const fmt = (s: number) => (isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "0:00");
 const SPEEDS = [0.75, 1, 1.25, 1.5, 2];
@@ -33,7 +35,16 @@ export function AudioPlayer({ src, onRegenerate, busy }: { src: string | null; o
           onLoadedMetadata={(e) => setD(e.currentTarget.duration)}
         />
       )}
-      <Waveform active={playing} className="mb-4" />
+      {src ? (
+        <AudioWaveform
+          src={src}
+          progress={d ? t / d : 0}
+          onSeek={(ratio) => { if (ref.current && d) ref.current.currentTime = ratio * d; }}
+          className="mb-4"
+        />
+      ) : (
+        <Waveform active={busy} className="mb-4" />
+      )}
       {!src && !busy && <p className="mb-4 text-center text-sm text-muted-foreground">No audio generated yet.</p>}
       {busy && (
         <p className="mb-4 flex items-center justify-center gap-2 text-center text-sm text-muted-foreground" role="status">
@@ -73,6 +84,20 @@ export function AudioPlayer({ src, onRegenerate, busy }: { src: string | null; o
       <div className="mt-4 flex flex-wrap items-center justify-end gap-2">
         <Btn onClick={onRegenerate} disabled={!src || busy}>
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}Regenerate
+        </Btn>
+        <Btn
+          disabled={!src}
+          onClick={async () => {
+            if (!src) return;
+            try {
+              await navigator.clipboard.writeText(src);
+              toast.success("Audio link copied.");
+            } catch {
+              toast.error("Couldn't copy the audio link.");
+            }
+          }}
+        >
+          <Link2 className="h-4 w-4" />Copy link
         </Btn>
         <a
           href={src ?? undefined} download="voxnova-speech.mp3" aria-disabled={!src}

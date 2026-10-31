@@ -12,7 +12,9 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AccessibilityRouteImport } from './routes/accessibility'
+import { Route as DocumentsRouteImport } from './routes/documents'
 import { Route as HistoryRouteImport } from './routes/history'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as StudioRouteImport } from './routes/studio'
 import { Route as VoicesRouteImport } from './routes/voices'
 
@@ -31,9 +33,19 @@ const AccessibilityRoute = AccessibilityRouteImport.update({
   path: '/accessibility',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DocumentsRoute = DocumentsRouteImport.update({
+  id: '/documents',
+  path: '/documents',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HistoryRoute = HistoryRouteImport.update({
   id: '/history',
   path: '/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StudioRoute = StudioRouteImport.update({
@@ -51,7 +63,9 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/accessibility': typeof AccessibilityRoute
+  '/documents': typeof DocumentsRoute
   '/history': typeof HistoryRoute
+  '/settings': typeof SettingsRoute
   '/studio': typeof StudioRoute
   '/voices': typeof VoicesRoute
 }
@@ -59,7 +73,9 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/accessibility': typeof AccessibilityRoute
+  '/documents': typeof DocumentsRoute
   '/history': typeof HistoryRoute
+  '/settings': typeof SettingsRoute
   '/studio': typeof StudioRoute
   '/voices': typeof VoicesRoute
 }
@@ -68,22 +84,41 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/accessibility': typeof AccessibilityRoute
+  '/documents': typeof DocumentsRoute
   '/history': typeof HistoryRoute
+  '/settings': typeof SettingsRoute
   '/studio': typeof StudioRoute
   '/voices': typeof VoicesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/about' | '/accessibility' | '/history' | '/studio' | '/voices'
+    | '/'
+    | '/about'
+    | '/accessibility'
+    | '/documents'
+    | '/history'
+    | '/settings'
+    | '/studio'
+    | '/voices'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/accessibility' | '/history' | '/studio' | '/voices'
+  to:
+    | '/'
+    | '/about'
+    | '/accessibility'
+    | '/documents'
+    | '/history'
+    | '/settings'
+    | '/studio'
+    | '/voices'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/accessibility'
+    | '/documents'
     | '/history'
+    | '/settings'
     | '/studio'
     | '/voices'
   fileRoutesById: FileRoutesById
@@ -92,7 +127,9 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AccessibilityRoute: typeof AccessibilityRoute
+  DocumentsRoute: typeof DocumentsRoute
   HistoryRoute: typeof HistoryRoute
+  SettingsRoute: typeof SettingsRoute
   StudioRoute: typeof StudioRoute
   VoicesRoute: typeof VoicesRoute
 }
@@ -120,11 +157,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccessibilityRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/documents': {
+      id: '/documents'
+      path: '/documents'
+      fullPath: '/documents'
+      preLoaderRoute: typeof DocumentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/history': {
       id: '/history'
       path: '/history'
       fullPath: '/history'
       preLoaderRoute: typeof HistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/studio': {
@@ -148,7 +199,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AccessibilityRoute: AccessibilityRoute,
+  DocumentsRoute: DocumentsRoute,
   HistoryRoute: HistoryRoute,
+  SettingsRoute: SettingsRoute,
   StudioRoute: StudioRoute,
   VoicesRoute: VoicesRoute,
 }
