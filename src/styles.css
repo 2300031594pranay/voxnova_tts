@@ -309,6 +309,7 @@
 .dashboard-liquid .hero-signal { transform: none; opacity: 0.55; }
 .dashboard-liquid .dashboard-headline { font-size: 2rem; }
 .dashboard-liquid .dashboard-hero-copy > p:not(.font-display) { font-size: 1rem; line-height: 1.7; }
+@container (min-width: 560px) { .dashboard-liquid .dashboard-hero { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; padding: 40px 0 32px; } .dashboard-liquid .dashboard-hero-wave { height: 280px; } }
 @container (min-width: 680px) { .dashboard-liquid .dashboard-hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; padding: 48px 0 40px; } .dashboard-liquid .dashboard-hero-wave { height: 320px; } .dashboard-liquid .dashboard-headline { font-size: 2.25rem; } }
 @container (min-width: 1000px) { .dashboard-liquid .dashboard-hero { gap: 48px; } .dashboard-liquid .dashboard-headline { font-size: 3rem; } .dashboard-liquid .dashboard-hero-wave { height: 360px; } }
 .dashboard-liquid .dashboard-liquid-surface { isolation: isolate; }
