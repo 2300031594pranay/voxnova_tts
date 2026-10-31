@@ -1,5 +1,9 @@
 # VOXNOVA Roadmap
 
+## Studio audio output upgrade
+- [ ] Premium player, real decoded waveform, metadata and honest animation states
+- [ ] Verify real playback, seeking, volume, speed, download, regeneration and responsive/reduced-motion states
+
 ## Cinematic motion overhaul
 - [x] Session-only cinematic brand intro and reduced-motion alternative
 - [x] Shared page/scroll/navigation/control motion and animated dashboard signal
