@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { Mic, Square, Upload, Trash2, UserRound, ShieldCheck } from "lucide-react";
 import { Btn, Panel } from "./ui";
 import { cn } from "@/lib/utils";
+import { api, isBackendConfigured } from "@/lib/api";
 
 export function VoicePanel() {
   const [mode, setMode] = useState<"default" | "personal">("default");
@@ -10,8 +11,25 @@ export function VoicePanel() {
   const [recording, setRecording] = useState(false);
   const [consent, setConsent] = useState(false);
   const [err, setErr] = useState("");
+  const [status, setStatus] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
   const recRef = useRef<MediaRecorder | null>(null);
+
+  // Send the voice sample to the FastAPI backend when one is connected.
+  const syncVoice = async (kind: "upload" | "record", blob: Blob, name: string) => {
+    if (!isBackendConfigured()) return;
+    setStatus("Saving voice to the backend...");
+    try {
+      if (kind === "upload") {
+        await api.uploadVoice(blob instanceof File ? blob : new File([blob], name));
+      } else {
+        await api.recordVoice(blob, "recording.webm");
+      }
+      setStatus("Voice saved to the backend.");
+    } catch (e) {
+      setStatus(e instanceof Error ? e.message : "Couldn't save the voice to the backend.");
+    }
+  };
 
   const setVoice = (blob: Blob, name: string) => {
     if (voiceUrl) URL.revokeObjectURL(voiceUrl);
@@ -28,7 +46,9 @@ export function VoicePanel() {
       rec.ondataavailable = (e) => chunks.push(e.data);
       rec.onstop = () => {
         stream.getTracks().forEach((t) => t.stop());
-        setVoice(new Blob(chunks, { type: rec.mimeType }), "Recorded voice");
+        const blob = new Blob(chunks, { type: rec.mimeType });
+        setVoice(blob, "Recorded voice");
+        void syncVoice("record", blob, "recording.webm");
       };
       rec.start(); recRef.current = rec; setRecording(true);
     } catch {
@@ -63,7 +83,7 @@ export function VoicePanel() {
 
       {mode === "personal" && (
         <div className="mt-4 space-y-3">
-          <input ref={fileRef} type="file" accept="audio/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) setVoice(f, f.name); e.target.value = ""; }} />
+          <input ref={fileRef} type="file" accept="audio/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) { setVoice(f, f.name); void syncVoice("upload", f, f.name); } e.target.value = ""; }} />
           <div className="flex flex-wrap gap-2">
             <Btn onClick={() => fileRef.current?.click()}><Upload className="h-4 w-4" />{voiceUrl ? "Replace voice" : "Upload my voice"}</Btn>
             {recording
@@ -72,6 +92,7 @@ export function VoicePanel() {
             {voiceUrl && <Btn variant="danger" onClick={remove}><Trash2 className="h-4 w-4" />Remove</Btn>}
           </div>
           {err && <p className="text-sm text-destructive">{err}</p>}
+          {status && <p role="status" className="text-sm text-muted-foreground">{status}</p>}
           {voiceUrl && (
             <div className="rounded-xl border bg-background/60 p-3">
               <div className="mb-2 text-xs text-muted-foreground">Preview: {voiceName}</div>
