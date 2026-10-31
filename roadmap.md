@@ -1,11 +1,11 @@
 # VOXNOVA Roadmap
 
 ## Cinematic motion overhaul
-- [ ] Session-only cinematic brand intro and reduced-motion alternative
-- [ ] Shared page/scroll/navigation/control motion and animated dashboard signal
-- [ ] Real playback frequency signal, emotion/translation/generation animation
-- [ ] Microphone amplitude, duration, stop/cancel and preview transitions
-- [ ] Desktop/mobile, theme, reduced-motion and real-flow verification
+- [x] Session-only cinematic brand intro and reduced-motion alternative
+- [x] Shared page/scroll/navigation/control motion and animated dashboard signal
+- [x] Real playback frequency signal, emotion/translation/generation animation
+- [x] Microphone amplitude, duration, stop/cancel and preview transitions
+- [x] Desktop/mobile, both themes, OS/app reduced-motion, real speech playback and controlled microphone verification
 
 ## Phase 1 — Core engine (done)
 - [x] Link ElevenLabs connection
@@ -27,7 +27,7 @@
 
 ## Premium UI transformation — Phase B (next)
 - [ ] My Voices: real ElevenLabs voice cloning (create/preview/delete, consent-gated)
-- [ ] Recording timer + live recording waveform on My Voices
+- [x] Recording timer + live recording waveform on My Voices
 
 ## Phase 2 — Speech History page (anonymous, database-backed)
 - [ ] Enable Lovable Cloud, history table
