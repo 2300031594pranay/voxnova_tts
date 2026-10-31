@@ -1,9 +1,11 @@
 import type { ReactNode, ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Reveal } from "@/components/voxnova/MotionSystem";
 
 export function Panel({ title, icon, children, className, action }: { title: string; icon?: ReactNode; children: ReactNode; className?: string; action?: ReactNode }) {
   return (
-    <section className={cn("glass-card animate-rise p-5 sm:p-6", className)} aria-label={title}>
+    <Reveal><section className={cn("glass-card p-5 sm:p-6", className)} aria-label={title}>
       <div className="mb-4 flex items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 text-base font-semibold">
           {icon && <span className="grid h-8 w-8 place-items-center rounded-lg bg-secondary text-primary">{icon}</span>}
@@ -12,7 +14,7 @@ export function Panel({ title, icon, children, className, action }: { title: str
         {action}
       </div>
       {children}
-    </section>
+    </section></Reveal>
   );
 }
 
@@ -25,10 +27,10 @@ export function Btn({ variant = "outline", className, ...p }: BtnProps) {
     danger: "border border-destructive/40 text-destructive hover:bg-destructive/10",
   }[variant];
   return (
-    <button
+    <Button variant="ghost"
       {...p}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
+        "inline-flex h-auto items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
         v,
         className,
       )}

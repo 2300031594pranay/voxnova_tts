@@ -1,6 +1,8 @@
 import { Brain } from "lucide-react";
 import { Panel, Stat } from "./ui";
 import type { Analysis } from "@/lib/speech.functions";
+import { motion } from "motion/react";
+import { emotionMotion } from "@/lib/emotion-motion";
 
 export function EmotionPanel({ analysis, targetLang }: { analysis: Analysis | null; targetLang: string }) {
   const pct = analysis ? Math.round(analysis.emotionConfidence * 100) : 0;
@@ -17,13 +19,16 @@ export function EmotionPanel({ analysis, targetLang }: { analysis: Analysis | nu
       </div>
       {analysis ? (
         <>
+          <div className="emotion-signal mt-4" data-emotion={emotionMotion(analysis.emotion)} aria-hidden="true">
+            {Array.from({ length: 24 }, (_, i) => <span key={i} style={{ animationDelay: `${i * 0.055}s`, height: `${20 + Math.abs(Math.sin(i * 0.65)) * 70}%` }} />)}
+          </div>
           <div className="mt-4">
             <div className="mb-1 flex justify-between text-xs text-muted-foreground">
               <span>Emotion confidence</span>
               <span aria-live="polite">{pct}%</span>
             </div>
             <div className="h-2 overflow-hidden rounded-full bg-secondary" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Emotion confidence">
-              <div className="h-2 rounded-full bg-gradient-primary transition-all" style={{ width: `${pct}%` }} />
+              <motion.div className="h-2 rounded-full bg-gradient-primary" initial={{ width: 0 }} animate={{ width: `${pct}%` }} />
             </div>
           </div>
           <div className="mt-4">

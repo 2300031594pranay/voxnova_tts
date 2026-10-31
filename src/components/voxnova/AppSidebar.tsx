@@ -27,6 +27,7 @@ import {
 } from "@/components/ui/sidebar";
 import { applyTheme, getTheme, type Theme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
+import { motion } from "motion/react";
 
 const NAV = [
   { title: "Dashboard", url: "/", icon: LayoutDashboard },
@@ -85,8 +86,9 @@ export function AppSidebar() {
                     <Link
                       to={item.url}
                       onClick={() => isMobile && setOpenMobile(false)}
-                      className="flex items-center gap-2"
+                      className="relative flex items-center gap-2"
                     >
+                      {isActive(item.url) && <motion.span layoutId="nav-indicator" className="absolute inset-y-1 left-0 w-0.5 rounded-full bg-primary" transition={{ type: "spring", stiffness: 400, damping: 35 }} />}
                       <item.icon className="h-4 w-4" />
                       {!collapsed && <span>{item.title}</span>}
                     </Link>

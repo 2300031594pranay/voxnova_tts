@@ -146,7 +146,7 @@
     font-family: var(--font-sans);
     min-height: 100vh;
   }
-  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+   h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: 0; }
   :focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
 }
 
@@ -208,3 +208,54 @@
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
 }
+
+:root {
+  --intro-background: oklch(0.1 0.02 272);
+  --intro-foreground: oklch(0.97 0.01 280);
+  --intro-muted: oklch(0.76 0.035 280);
+  --intro-luminous: oklch(0.85 0.12 290);
+  --shimmer-highlight: oklch(1 0 0 / 0.22);
+  --emotion-warm: oklch(0.78 0.14 65);
+  --emotion-fear: oklch(0.75 0.14 325);
+  --gradient-aurora: linear-gradient(115deg, transparent 10%, color-mix(in oklch, var(--primary) 10%, transparent) 40%, color-mix(in oklch, var(--cyan) 7%, transparent) 70%, transparent);
+}
+.brand-intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--intro-background); color: var(--intro-foreground); overflow: hidden; }
+.intro-signal { position: absolute; inset: 4% -8%; pointer-events: none; }
+.intro-identity { position: relative; text-align: center; width: min(90%, 800px); }
+.intro-title { display: flex; justify-content: center; font-size: 5rem; line-height: 1.2; font-weight: 700; }
+.intro-title span { background: linear-gradient(150deg, var(--intro-foreground), var(--intro-luminous) 60%, var(--primary)); background-clip: text; color: transparent; }
+.intro-fullform { margin: 1.5rem auto 0; max-width: 34rem; font-size: 1rem; color: var(--intro-muted); text-shadow: 0 1px 8px var(--intro-background); }
+.intro-tagline { margin-top: 1rem; font-size: 0.75rem; color: var(--intro-luminous); }
+.intro-skip { position: absolute; right: 1.5rem; bottom: 1.5rem; color: var(--intro-muted); }
+.dashboard-hero { min-height: 480px; }
+.hero-signal { opacity: 0.55; transform: translateX(22%); }
+.dashboard-hero::before { content: ""; position: absolute; inset: -20%; background: var(--gradient-aurora); animation: aurora-drift 20s ease-in-out infinite alternate; pointer-events: none; }
+.dashboard-hero::after { content: ""; position: absolute; inset: 0; opacity: 0.13; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 48px 48px; pointer-events: none; mask-image: linear-gradient(90deg, transparent, currentColor); }
+.dashboard-hero > div { max-width: 38rem; }
+.animated-gradient-text { background-size: 200% 100%; animation: gradient-flow 7s ease infinite; }
+.button-shimmer { background: linear-gradient(110deg, transparent, var(--shimmer-highlight), transparent); transform: translateX(-100%); animation: button-sweep 5s ease infinite; }
+.generation-button:hover { box-shadow: var(--shadow-glow); transform: translateY(-2px); }
+.glass-card { transition: border-color 250ms, box-shadow 250ms; }
+.glass-card:has(> h2):hover, a.glass-card:hover { border-color: color-mix(in oklch, var(--primary) 45%, var(--border)); }
+.emotion-signal { display: flex; gap: 3px; align-items: center; height: 36px; color: var(--primary); }
+.emotion-signal span { flex: 1; background: currentColor; border-radius: 2px; animation: emotion-flow 3.5s ease-in-out infinite; }
+.emotion-signal[data-emotion="happy"] { color: var(--emotion-warm); }
+.emotion-signal[data-emotion="sad"] { color: var(--cyan); }
+.emotion-signal[data-emotion="sad"] span { animation-duration: 6s; }
+.emotion-signal[data-emotion="angry"] { color: var(--destructive); }
+.emotion-signal[data-emotion="angry"] span { animation-duration: 0.85s; animation-timing-function: steps(4); }
+.emotion-signal[data-emotion="excited"] span { animation-duration: 1s; }
+.emotion-signal[data-emotion="calm"] { color: var(--success); }
+.emotion-signal[data-emotion="calm"] span { animation-duration: 5s; }
+.emotion-signal[data-emotion="fear"] { color: var(--emotion-fear); }
+.emotion-signal[data-emotion="fear"] span { animation-duration: 1.7s; animation-timing-function: steps(5); }
+.emotion-signal[data-emotion="neutral"] span { animation: none; }
+.live-playback-signal:has(canvas:empty) { background: linear-gradient(0deg, transparent 49%, var(--border) 49%, var(--border) 51%, transparent 51%); }
+.stage-timeline li:not(:last-child)::after { content: ""; position: absolute; top: 29px; left: 13px; width: 1px; height: 10px; background: currentColor; opacity: 0.3; }
+@keyframes emotion-flow { 0%, 100% { transform: scaleY(0.5); opacity: 0.6; } 50% { transform: scaleY(1); opacity: 1; } }
+@keyframes aurora-drift { to { transform: translate(6%, 3%) rotate(5deg); } }
+@keyframes gradient-flow { 50% { background-position: 100% 50%; } }
+@keyframes button-sweep { 0%, 55% { transform: translateX(-100%); } 85%, 100% { transform: translateX(100%); } }
+@media (max-width: 640px) { .intro-title { font-size: 2.6rem; } .intro-fullform { font-size: 0.85rem; } .intro-tagline { font-size: 0.7rem; } .hero-signal { transform: translateX(28%); opacity: 0.3; } .dashboard-hero { min-height: 470px; } }
+@media (prefers-reduced-motion: reduce) { .generation-button:hover { transform: none; } }
+.reduce-motion .generation-button:hover { transform: none; }

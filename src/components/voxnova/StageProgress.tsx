@@ -1,68 +1,29 @@
-import { Check, Loader2 } from "lucide-react";
+import { Check, AudioLines } from "lucide-react";
+import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { Waveform } from "@/components/tespa/Waveform";
 
 export type Stage = "detecting" | "translating" | "analyzing" | "voice" | "speaking" | "processing" | "done";
 
-const STAGES: { id: Stage; label: string }[] = [
-  { id: "detecting", label: "Detecting language" },
-  { id: "translating", label: "Translating text" },
-  { id: "analyzing", label: "Analyzing emotion" },
-  { id: "voice", label: "Preparing voice" },
-  { id: "speaking", label: "Generating speech" },
-  { id: "processing", label: "Processing audio" },
+// Detection, translation, and emotion come from one bundled operation (or
+// parallel FastAPI requests). Never pretend they complete sequentially.
+const GROUPS = [
+  { ids: ["detecting", "translating", "analyzing"], label: "Detecting language · Translating text · Analyzing emotion" },
+  { ids: ["voice", "speaking", "processing"], label: "Preparing voice · Generating speech" },
+  { ids: ["done"], label: "Audio Ready" },
 ];
 
-// Indeterminate, stage-based loading. No fabricated percentages: the backend
-// only tells us which operation is running, so that is all we show.
 export function StageProgress({ stage, className }: { stage: Stage | ""; className?: string }) {
   if (!stage) return null;
-  const currentIdx = STAGES.findIndex((s) => s.id === stage);
-  const done = stage === "done";
-
-  return (
-    <div role="status" aria-live="polite" className={cn("rounded-2xl border bg-card/60 p-4", className)}>
-      <div className="flex items-center gap-3">
-        <Waveform bars={14} active={!done} className="h-8 w-24 shrink-0" />
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold">
-            {done ? "Completed successfully" : `${STAGES[currentIdx]?.label ?? "Working"}...`}
-          </p>
-          <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-secondary">
-            <div
-              className={cn(
-                "h-full rounded-full bg-gradient-primary",
-                done ? "w-full" : "animate-pulse-soft w-1/3",
-              )}
-            />
-          </div>
-        </div>
-      </div>
-      <ol className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
-        {STAGES.map((s, i) => {
-          const state = done || i < currentIdx ? "done" : i === currentIdx ? "active" : "todo";
-          return (
-            <li
-              key={s.id}
-              className={cn(
-                "flex items-center gap-1.5 text-xs",
-                state === "done" && "text-success",
-                state === "active" && "font-semibold text-primary",
-                state === "todo" && "text-muted-foreground",
-              )}
-            >
-              {state === "done" ? (
-                <Check className="h-3 w-3" />
-              ) : state === "active" ? (
-                <Loader2 className="h-3 w-3 animate-spin" />
-              ) : (
-                <span className="h-3 w-3 rounded-full border" />
-              )}
-              {s.label}
-            </li>
-          );
-        })}
-      </ol>
-    </div>
-  );
+  const current = GROUPS.findIndex((group) => group.ids.includes(stage));
+  return <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} role="status" aria-live="polite" className={cn("stage-timeline border-t pt-4", className)}>
+    <ol className="space-y-3">
+      {GROUPS.map((group, i) => <li key={group.label} className={cn("relative flex items-center gap-3 text-xs", i < current || stage === "done" ? "text-success" : i === current ? "text-primary" : "text-muted-foreground")}>
+        <span className={cn("grid h-7 w-7 shrink-0 place-items-center rounded-full border", i === current && "shadow-glow")}>
+          {i < current || stage === "done" ? <Check className="h-3.5 w-3.5" /> : i === current ? <Waveform bars={4} className="h-3 w-3" /> : <AudioLines className="h-3 w-3" />}
+        </span>
+        <span>{group.label}</span>
+      </li>)}
+    </ol>
+  </motion.div>;
 }
