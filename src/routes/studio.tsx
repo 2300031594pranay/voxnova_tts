@@ -3,7 +3,8 @@ import { useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { Copy, Check, Languages, Loader2, Pencil, RefreshCw, Sparkles, Volume2, X, FileText, Upload, ClipboardPaste } from "lucide-react";
-import { AudioPlayer } from "@/components/tespa/AudioPlayer";
+import { StudioAudioPlayer } from "@/components/voxnova/StudioAudioPlayer";
+import { isBackendConfigured } from "@/lib/api";
 import { VoicePanel } from "@/components/tespa/VoicePanel";
 import { EmotionPanel } from "@/components/tespa/EmotionPanel";
 import { Btn, Panel } from "@/components/tespa/ui";
@@ -39,6 +40,7 @@ function Studio() {
   const [translation, setTranslation] = useState("");
   const [editing, setEditing] = useState(false);
   const [audio, setAudio] = useState<string | null>(null);
+  const [audioMetadata, setAudioMetadata] = useState<{ language: string; emotion: string; voice: string } | null>(null);
   const [stage, setStage] = useState<Stage | "">("");
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
@@ -120,6 +122,7 @@ function Studio() {
     try {
       const url = await synthesize(speakText, undefined, synthFn);
       setAudio(url);
+      setAudioMetadata({ language: lang, emotion: a.emotion, voice: isBackendConfigured() ? "Backend default" : "Sarah" });
       setStage("done");
       toast.success("Speech generated successfully.");
       setTimeout(() => setStage((s) => (s === "done" ? "" : s)), 2500);
@@ -250,9 +253,7 @@ function Studio() {
 
         <div className="space-y-6 lg:col-span-2">
           <EmotionPanel analysis={analysis} targetLang={lang} />
-          <Panel title="Audio Output" icon={<Volume2 className="h-4 w-4" />}>
-            <AudioPlayer src={audio} onRegenerate={generate} busy={busy} />
-          </Panel>
+          <StudioAudioPlayer src={audio} stage={stage} language={audioMetadata?.language} emotion={audioMetadata?.emotion} voice={audioMetadata?.voice} onRegenerate={generate} />
           <VoicePanel />
         </div>
       </div>

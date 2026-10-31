@@ -15,3 +15,4 @@
 - No API keys or secrets in frontend code; credentials stay in server-side env vars only.
 - Motion is scoped through the shared MotionSystem, respecting both OS and display settings; the session-only intro lives outside route transitions to avoid navigation replays.
 - Decorative brand signals use SignalCanvas; live playback and microphone visualization use Web Audio in LiveAudioSignal, with cached media-element graphs to preserve playback across pause/resume.
+- Studio audio output uses dynamically imported WaveSurfer with a shared HTML audio element and the real returned Blob; metadata is captured per generation so later edits cannot mislabel existing audio. Other audio surfaces retain their existing players.
