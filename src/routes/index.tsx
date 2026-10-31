@@ -39,17 +39,16 @@ function Dashboard() {
   useEffect(() => setVoice(getVoiceChoice()), []);
 
   return (
-    <div className="dashboard-liquid mx-auto max-w-6xl px-4 pb-20 sm:px-6">
-      <section className="dashboard-hero relative overflow-hidden py-12">
-        <SignalCanvas className="hero-signal pointer-events-none absolute inset-0 h-full w-full" />
-        <LiquidGlass radius={0} scale={28} aberration={3} bevelDepth={22} frost={0.6} tint={0.08}
+    <div className="dashboard-liquid w-full min-w-0 px-4 pb-16 sm:px-6">
+      <section className="dashboard-hero relative">
+        <LiquidGlass radius={0} scale={12} aberration={1} bevelDepth={12} frost={0.4} tint={0.02}
           aria-hidden className="dashboard-liquid-hero pointer-events-none absolute inset-0" />
-        <div className="relative z-10">
-          <span className="inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1 text-xs font-semibold text-primary">
-            <Sparkles className="h-3.5 w-3.5" /> Next-Generation Intelligent Speech System
+        <div className="dashboard-hero-copy relative z-10 min-w-0">
+          <span className="inline-flex max-w-full items-center gap-2 rounded-full border bg-card px-3 py-1 text-xs font-semibold text-primary">
+            <Sparkles className="h-3.5 w-3.5 shrink-0" /> Next-Generation Intelligent Speech System
           </span>
           <p className="mt-5 font-display text-lg font-bold text-primary">VOXNOVA</p>
-          <h1 className="mt-3 text-4xl font-bold leading-tight sm:text-5xl">
+          <h1 className="dashboard-headline mt-3 font-bold leading-tight">
             <Reveal delay={0.1}>Your Words.</Reveal>
             <Reveal delay={0.22}>Your Voice.</Reveal>
             <Reveal delay={0.34}><span className="animated-gradient-text text-gradient">Your Expression.</span></Reveal>
@@ -64,25 +63,26 @@ function Dashboard() {
             >
               <Volume2 className="h-4 w-4" /> Open Speech Studio
             </Link></Button>
-            <Link
-              to="/about"
-              className="inline-flex items-center gap-2 rounded-xl border bg-card px-5 py-3 text-sm font-semibold transition hover:bg-secondary"
-            >
+            <Button asChild variant="outline" className="h-auto px-5 py-3"><Link to="/about">
               How it works <ArrowRight className="h-4 w-4" />
-            </Link>
+            </Link></Button>
           </div>
+        </div>
+        <div className="dashboard-hero-wave relative z-10 min-w-0" aria-hidden="true">
+          <SignalCanvas className="hero-signal pointer-events-none h-full w-full" />
         </div>
       </section>
 
       <section className="grid gap-4 md:grid-cols-2 lg:grid-cols-3" aria-label="Dashboard overview">
         <LiquidGlass radius={20} scale={22} aberration={2} bevelDepth={16} frost={0.8} tint={0.12} className="dashboard-liquid-card p-5 lg:col-span-2">
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="flex items-center gap-2 text-base font-semibold">
-              <History className="h-4 w-4 text-primary" /> Recent generations
+          <div className="mb-3 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+            <h2 className="flex min-w-0 items-center gap-2 text-base font-semibold">
+              <History className="h-4 w-4 shrink-0 text-primary" /> Recent generations
             </h2>
-            <Link to="/history" className="text-xs font-semibold text-primary hover:underline">View all</Link>
+            <Link to="/history" className="shrink-0 text-xs font-semibold text-primary hover:underline">View all</Link>
           </div>
           <EmptyState
+            className="dashboard-empty border-0 px-0 py-6"
             icon={<AudioLines className="h-5 w-5" />}
             title="No generations yet"
             description="Speech you create in the Studio will appear here once history storage is connected."
@@ -115,7 +115,7 @@ function Dashboard() {
               <h2 className="text-base font-semibold">{l.name}</h2>
               <span className="text-sm text-muted-foreground">{l.native}</span>
             </div>
-            <p className="mt-3 rounded-xl border bg-background/60 p-3 text-sm text-muted-foreground">“{l.sample}”</p>
+            <p className="mt-3 text-sm text-muted-foreground">“{l.sample}”</p>
           </div>
         ))}
       </section>
