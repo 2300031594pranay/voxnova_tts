@@ -289,3 +289,19 @@
 .studio-player[data-state="completed"] { animation: player-complete 700ms ease-out; }
 @keyframes player-complete { 50% { border-color: var(--cyan); } }
 @media (max-width: 440px) { .studio-player { padding: 18px; } .player-controls { gap: 12px; } .player-caption { font-size: 8px; } }
+
+/* Dashboard-only Aceternity surfaces. Shared cards and other routes are untouched. */
+.dashboard-liquid {
+  --dashboard-glass-body: color-mix(in oklch, var(--secondary) calc(var(--liquid-tint, 0.12) * 100%), transparent);
+  --dashboard-glass-rim: linear-gradient(125deg, color-mix(in oklch, var(--foreground) 38%, transparent), color-mix(in oklch, var(--primary) 45%, transparent) 35%, color-mix(in oklch, var(--cyan) 30%, transparent) 75%, color-mix(in oklch, var(--foreground) 18%, transparent));
+  --dashboard-glass-shadow: inset 0 1px 0 color-mix(in oklch, var(--foreground) 15%, transparent), inset 0 -1px 0 color-mix(in oklch, var(--cyan) 14%, transparent), var(--shadow-soft);
+}
+.dashboard-liquid .dashboard-liquid-surface { isolation: isolate; }
+.dashboard-liquid .dashboard-liquid-surface::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: var(--dashboard-glass-rim); mask: linear-gradient(var(--foreground) 0 0) content-box, linear-gradient(var(--foreground) 0 0); mask-composite: exclude; pointer-events: none; }
+.dashboard-liquid .dashboard-liquid-surface[data-glass-mode="simple"] { background-color: var(--card) !important; }
+.dashboard-liquid .dashboard-liquid-hero { max-width: none; box-shadow: inset 0 1px 0 color-mix(in oklch, var(--cyan) 22%, transparent), inset 0 -1px 0 color-mix(in oklch, var(--primary) 24%, transparent); }
+.dashboard-liquid .dashboard-liquid-hero::before { display: none; }
+.dashboard-liquid .dashboard-liquid-card { box-shadow: var(--dashboard-glass-shadow); transition: box-shadow 250ms ease; }
+.dashboard-liquid .dashboard-liquid-card:hover { box-shadow: var(--dashboard-glass-shadow), var(--shadow-glow); }
+.dashboard-liquid .dashboard-liquid-card > :not([aria-hidden]) { position: relative; z-index: 1; }
+@media (prefers-reduced-transparency: reduce) { .dashboard-liquid .dashboard-liquid-surface { background-color: var(--card) !important; } }
