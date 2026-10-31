@@ -9,6 +9,7 @@ import { VoicePanel } from "@/components/tespa/VoicePanel";
 import { EmotionPanel } from "@/components/tespa/EmotionPanel";
 import { Btn, Panel } from "@/components/tespa/ui";
 import { analyzeText, synthesizeSpeech, type Analysis } from "@/lib/speech.functions";
+import { analyze, synthesize } from "@/lib/speech-service";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -79,7 +80,7 @@ function Index() {
     setError("");
     setStage("analyzing");
     try {
-      const a = await analyzeFn({ data: { text: trimmed, targetLang: lang } });
+      const a = await analyze(trimmed, lang, analyzeFn);
       setAnalysis(a);
       setTranslation(a.translation);
       setEditing(false);
@@ -98,8 +99,8 @@ function Index() {
     const speakText = a.translation.trim() || text.trim();
     setStage("speaking");
     try {
-      const s = await synthFn({ data: { text: speakText } });
-      setAudio(`data:${s.mimeType};base64,${s.audioBase64}`);
+      const url = await synthesize(speakText, undefined, synthFn);
+      setAudio(url);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Speech generation failed. Please try again.");
     } finally {
