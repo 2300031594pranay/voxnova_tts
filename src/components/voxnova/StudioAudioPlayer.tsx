@@ -9,7 +9,7 @@ import { formatAudioTime as fmt, PLAYBACK_SPEEDS } from "@/lib/audio-player";
 import type { Stage } from "./StageProgress";
 
 export function StudioAudioPlayer({ src, stage, language, emotion, voice, onRegenerate }: {
-  src: string | null; stage: Stage | ""; language?: string; emotion?: string; voice?: string; onRegenerate: () => void;
+  src: string | null; stage: Stage | ""; language?: string | undefined; emotion?: string | undefined; voice?: string | undefined; onRegenerate: () => void;
 }) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const quiet = useQuietMotion();
