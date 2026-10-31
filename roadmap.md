@@ -1,8 +1,8 @@
 # VOXNOVA Roadmap
 
 ## Dashboard Liquid Glass
-- [ ] Integrate Aceternity glass on homepage hero and selected cards only
-- [ ] Verify desktop/mobile, navigation and unchanged Studio
+- [x] Integrate Aceternity glass on homepage hero and selected cards only
+- [x] Verify desktop/mobile, navigation and unchanged Studio
 
 ## Studio audio output upgrade
 - [x] Premium player, real decoded waveform, metadata and honest animation states
