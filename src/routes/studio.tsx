@@ -12,6 +12,8 @@ import { StageProgress, type Stage } from "@/components/voxnova/StageProgress";
 import { analyzeText, synthesizeSpeech, type Analysis } from "@/lib/speech.functions";
 import { analyze, synthesize } from "@/lib/speech-service";
 import { cn } from "@/lib/utils";
+import { motion } from "motion/react";
+import { Waveform } from "@/components/tespa/Waveform";
 
 export const Route = createFileRoute("/studio")({
   head: () => ({
@@ -95,7 +97,7 @@ function Studio() {
       return null;
     }
     setError("");
-    setStage("detecting");
+    setStage("analyzing");
     try {
       const a = await analyze(trimmed, lang, analyzeFn);
       setAnalysis(a);
@@ -204,8 +206,8 @@ function Studio() {
                 </select>
               </label>
               <ShimmerButton disabled={!text.trim() || busy} onClick={generate} aria-label="Generate speech">
-                {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Volume2 className="h-4 w-4" />}
-                {stage === "speaking" ? "Generating speech..." : stage && stage !== "done" ? "Analyzing..." : "Generate Speech"}
+                {busy ? <Waveform bars={5} className="h-5 w-5" /> : stage === "done" ? <Check className="h-4 w-4 animate-rise" /> : <Volume2 className="h-4 w-4" />}
+                {stage === "speaking" ? "Generating speech..." : stage === "done" ? "Audio Ready" : stage ? "Analyzing..." : "Generate Speech"}
               </ShimmerButton>
             </div>
             {stage && <StageProgress stage={stage} className="mt-4" />}
@@ -224,13 +226,13 @@ function Studio() {
               <div>
                 <div className="mb-1.5 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                   Translated
-                  <span className="rounded-full bg-secondary px-2 py-0.5 normal-case text-secondary-foreground">{lang}</span>
+                  <motion.span key={lang} initial={{ opacity: 0.5 }} animate={{ opacity: 1 }} className="rounded-full bg-primary/15 px-2 py-0.5 normal-case text-primary">{lang}</motion.span>
                 </div>
                 {editing ? (
                   <textarea value={translation} onChange={(e) => setTranslation(e.target.value)} aria-label="Edit translation"
                     className="min-h-24 w-full rounded-xl border bg-background/70 p-3 text-sm outline-none focus:ring-2 focus:ring-ring" />
                 ) : (
-                  <div className="min-h-24 whitespace-pre-wrap rounded-xl border bg-background/60 p-3 text-sm">{translation || <span className="text-muted-foreground">Translation will appear here.</span>}</div>
+                  <motion.div key={translation} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="min-h-24 whitespace-pre-wrap rounded-xl border bg-background/60 p-3 text-sm">{translation || <span className="text-muted-foreground">Translation will appear here.</span>}</motion.div>
                 )}
               </div>
             </div>

@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Accessibility, ArrowRight, AudioLines, FileText, History, Mic2, Sparkles, UserRound, Volume2 } from "lucide-react";
-import { Waveform } from "@/components/tespa/Waveform";
+import { SignalCanvas } from "@/components/voxnova/SignalCanvas";
+import { Reveal } from "@/components/voxnova/MotionSystem";
+import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/voxnova/EmptyState";
 import { getVoiceChoice, type VoiceChoice } from "@/lib/theme";
 
@@ -37,24 +39,28 @@ function Dashboard() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
-      <section className="grid items-center gap-8 py-12 lg:grid-cols-2">
-        <div className="animate-rise">
+      <section className="dashboard-hero relative overflow-hidden py-12">
+        <SignalCanvas className="hero-signal pointer-events-none absolute inset-0 h-full w-full" />
+        <div className="relative z-10">
           <span className="inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1 text-xs font-semibold text-primary">
             <Sparkles className="h-3.5 w-3.5" /> Next-Generation Intelligent Speech System
           </span>
-          <h1 className="mt-4 text-4xl font-bold leading-tight sm:text-5xl">
-            Give Your Words <span className="text-gradient">a Voice</span>
+          <p className="mt-5 font-display text-lg font-bold text-primary">VOXNOVA</p>
+          <h1 className="mt-3 text-4xl font-bold leading-tight sm:text-5xl">
+            <Reveal delay={0.1}>Your Words.</Reveal>
+            <Reveal delay={0.22}>Your Voice.</Reveal>
+            <Reveal delay={0.34}><span className="animated-gradient-text text-gradient">Your Expression.</span></Reveal>
           </h1>
           <p className="mt-4 max-w-lg text-lg text-muted-foreground">
             VOXNOVA — Voice Experience and Language Intelligence Assistant. Expressive multilingual speech with intelligent translation and personalized voices.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link
+            <Button asChild className="h-auto bg-gradient-primary px-5 py-3 shadow-glow"><Link
               to="/studio"
               className="inline-flex items-center gap-2 rounded-xl bg-gradient-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-glow transition hover:brightness-110"
             >
               <Volume2 className="h-4 w-4" /> Open Speech Studio
-            </Link>
+            </Link></Button>
             <Link
               to="/about"
               className="inline-flex items-center gap-2 rounded-xl border bg-card px-5 py-3 text-sm font-semibold transition hover:bg-secondary"
@@ -62,9 +68,6 @@ function Dashboard() {
               How it works <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-        </div>
-        <div className="glass-card animate-rise p-8">
-          <Waveform bars={36} className="h-40" />
         </div>
       </section>
 

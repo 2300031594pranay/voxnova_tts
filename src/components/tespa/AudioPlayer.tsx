@@ -4,6 +4,9 @@ import { toast } from "sonner";
 import { Btn } from "./ui";
 import { Waveform } from "./Waveform";
 import { AudioWaveform } from "@/components/voxnova/AudioWaveform";
+import { LiveAudioSignal } from "@/components/voxnova/LiveAudioSignal";
+import { motion } from "motion/react";
+import { Button } from "@/components/ui/button";
 
 const fmt = (s: number) => (isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "0:00");
 const SPEEDS = [0.75, 1, 1.25, 1.5, 2];
@@ -26,15 +29,16 @@ export function AudioPlayer({ src, onRegenerate, busy }: { src: string | null; o
   };
 
   return (
-    <div>
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
       {src && (
         <audio
-          ref={ref} src={src}
+          ref={ref} src={src} crossOrigin="anonymous"
           onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)}
           onTimeUpdate={(e) => setT(e.currentTarget.currentTime)}
           onLoadedMetadata={(e) => setD(e.currentTarget.duration)}
         />
       )}
+      {src && <LiveAudioSignal audioRef={ref} active={playing} className="live-playback-signal mb-3 h-10" />}
       {src ? (
         <AudioWaveform
           src={src}
@@ -43,7 +47,7 @@ export function AudioPlayer({ src, onRegenerate, busy }: { src: string | null; o
           className="mb-4"
         />
       ) : (
-        <Waveform active={!!busy} className="mb-4" />
+        <Waveform active className="mb-4" />
       )}
       {!src && !busy && <p className="mb-4 text-center text-sm text-muted-foreground">No audio generated yet.</p>}
       {busy && (
@@ -52,12 +56,12 @@ export function AudioPlayer({ src, onRegenerate, busy }: { src: string | null; o
         </p>
       )}
       <div className="flex items-center gap-3">
-        <button
+        <Button
           onClick={toggle} disabled={!src} aria-label={playing ? "Pause" : "Play"}
           className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gradient-primary text-primary-foreground shadow-glow disabled:opacity-50"
         >
           {playing ? <Pause className="h-5 w-5" /> : <Play className="ml-0.5 h-5 w-5" />}
-        </button>
+        </Button>
         <span className="w-10 text-xs tabular-nums text-muted-foreground">{fmt(t)}</span>
         <input
           type="range" min={0} max={d || 0} step={0.1} value={t} disabled={!src} aria-label="Playback progress"
@@ -106,6 +110,6 @@ export function AudioPlayer({ src, onRegenerate, busy }: { src: string | null; o
           <Download className="h-4 w-4" />Download MP3
         </a>
       </div>
-    </div>
+    </motion.div>
   );
 }

@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { Mic, Square, Upload, Trash2, UserRound, ShieldCheck } from "lucide-react";
+import { Mic, Square, Upload, Trash2, UserRound, ShieldCheck, X } from "lucide-react";
 import { Btn, Panel } from "./ui";
 import { cn } from "@/lib/utils";
 import { api, isBackendConfigured } from "@/lib/api";
 import { getVoiceChoice, setVoiceChoice } from "@/lib/theme";
+import { LiveAudioSignal } from "@/components/voxnova/LiveAudioSignal";
+import { AnimatePresence, motion } from "motion/react";
+import { Button } from "@/components/ui/button";
 
 export function VoicePanel() {
   const [mode, setMode] = useState<"default" | "personal">("default");
@@ -15,6 +18,22 @@ export function VoicePanel() {
   const [status, setStatus] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
   const recRef = useRef<MediaRecorder | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const cancelledRef = useRef(false);
+  const startedRef = useRef(0);
+  const [seconds, setSeconds] = useState(0);
+  const [stream, setStream] = useState<MediaStream | null>(null);
+
+  useEffect(() => {
+    if (!recording) return;
+    const timer = window.setInterval(() => setSeconds(Math.floor((performance.now() - startedRef.current) / 1000)), 250);
+    return () => clearInterval(timer);
+  }, [recording]);
+  useEffect(() => () => {
+    cancelledRef.current = true;
+    if (recRef.current?.state === "recording") recRef.current.stop();
+    streamRef.current?.getTracks().forEach((track) => track.stop());
+  }, []);
 
   // Restore the saved choice so Studio, Voices and Dashboard stay in sync.
   useEffect(() => {
@@ -53,11 +72,19 @@ export function VoicePanel() {
     setErr("");
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      streamRef.current = stream;
+      setStream(stream);
+      cancelledRef.current = false;
+      startedRef.current = performance.now();
+      setSeconds(0);
       const rec = new MediaRecorder(stream);
       const chunks: Blob[] = [];
       rec.ondataavailable = (e) => chunks.push(e.data);
       rec.onstop = () => {
         stream.getTracks().forEach((t) => t.stop());
+        streamRef.current = null;
+        setStream(null);
+        if (cancelledRef.current) return;
         const blob = new Blob(chunks, { type: rec.mimeType });
         setVoice(blob, "Recorded voice");
         void syncVoice("record", blob, "recording.webm");
@@ -67,7 +94,8 @@ export function VoicePanel() {
       setErr("Microphone access was denied or is unavailable.");
     }
   };
-  const stopRec = () => { recRef.current?.stop(); setRecording(false); };
+  const stopRec = () => { if (recRef.current?.state === "recording") recRef.current.stop(); setRecording(false); };
+  const cancelRec = () => { cancelledRef.current = true; stopRec(); };
   const remove = () => { if (voiceUrl) URL.revokeObjectURL(voiceUrl); setVoiceUrl(null); setVoiceName(""); setConsent(false); setMode("default"); };
 
   const personalActive = mode === "personal" && !!voiceUrl && consent;
@@ -83,13 +111,13 @@ export function VoicePanel() {
     >
       <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Voice choice">
         {(["default", "personal"] as const).map((m) => (
-          <button
+          <Button variant="ghost" disabled={recording}
             key={m} role="radio" aria-checked={mode === m} onClick={() => setMode(m)}
-            className={cn("rounded-xl border p-3 text-left text-sm transition-all", mode === m ? "border-primary bg-secondary shadow-glow" : "bg-background/60 hover:bg-secondary")}
+            className={cn("block h-auto whitespace-normal rounded-xl border p-3 text-left text-sm transition-all", mode === m ? "border-primary bg-secondary shadow-glow" : "bg-background/60 hover:bg-secondary")}
           >
             <div className="font-semibold">{m === "default" ? "Default voice" : "My voice"}</div>
             <div className="text-xs text-muted-foreground">{m === "default" ? "Natural studio voice" : "Upload or record a sample"}</div>
-          </button>
+          </Button>
         ))}
       </div>
 
@@ -97,19 +125,24 @@ export function VoicePanel() {
         <div className="mt-4 space-y-3">
           <input ref={fileRef} type="file" accept="audio/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) { setVoice(f, f.name); void syncVoice("upload", f, f.name); } e.target.value = ""; }} />
           <div className="flex flex-wrap gap-2">
-            <Btn onClick={() => fileRef.current?.click()}><Upload className="h-4 w-4" />{voiceUrl ? "Replace voice" : "Upload my voice"}</Btn>
+            <Btn disabled={recording} onClick={() => fileRef.current?.click()}><Upload className="h-4 w-4" />{voiceUrl ? "Replace voice" : "Upload my voice"}</Btn>
             {recording
               ? <Btn variant="danger" onClick={stopRec}><Square className="h-4 w-4" />Stop recording</Btn>
               : <Btn onClick={startRec}><Mic className="h-4 w-4" />Record my voice</Btn>}
-            {voiceUrl && <Btn variant="danger" onClick={remove}><Trash2 className="h-4 w-4" />Remove</Btn>}
+            {recording && <Btn onClick={cancelRec}><X className="h-4 w-4" />Cancel</Btn>}
+            {voiceUrl && <Btn disabled={recording} variant="danger" onClick={remove}><Trash2 className="h-4 w-4" />Remove</Btn>}
           </div>
+          <AnimatePresence>{recording && <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="recording-state border-y py-3">
+            <div role="status" className="flex items-center gap-2 text-sm text-destructive"><Mic className="h-4 w-4 animate-pulse-soft" /><span>Recording</span><span className="ml-auto tabular-nums">{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}</span></div>
+            <LiveAudioSignal stream={stream} active={recording} className="mt-2 h-12" />
+          </motion.div>}</AnimatePresence>
           {err && <p className="text-sm text-destructive">{err}</p>}
           {status && <p role="status" className="text-sm text-muted-foreground">{status}</p>}
           {voiceUrl && (
-            <div className="rounded-xl border bg-background/60 p-3">
+            <motion.div key={voiceUrl} initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} className="rounded-xl border bg-background/60 p-3">
               <div className="mb-2 text-xs text-muted-foreground">Preview: {voiceName}</div>
               <audio controls src={voiceUrl} className="w-full" />
-            </div>
+            </motion.div>
           )}
           <label className="flex items-start gap-2 rounded-xl bg-accent/60 p-3 text-xs text-accent-foreground">
             <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 accent-primary" />

@@ -53,7 +53,7 @@ export function LiveAudioSignal({ audioRef, stream, active, className }: { audio
           paint.fillStyle = gradient;
           const step = rect.width / 32;
           for (let i = 0; i < 32; i++) {
-            const height = Math.max(2, data[i] / 255 * rect.height);
+            const height = Math.max(2, (data[i] ?? 0) / 255 * rect.height);
             paint.fillRect(i * step, (rect.height - height) / 2, Math.max(2, step - 3), height);
           }
           frame = requestAnimationFrame(draw);
