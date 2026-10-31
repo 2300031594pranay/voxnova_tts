@@ -8,3 +8,8 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Architecture rules
+
+- All FastAPI backend HTTP calls go through `src/lib/api.ts`; UI components never call `fetch` directly. `src/lib/speech-service.ts` chooses the backend when `VITE_API_BASE_URL` is set, otherwise the built-in engine (`src/lib/speech.functions.ts`), so the app runs with or without the backend.
+- No API keys or secrets in frontend code; credentials stay in server-side env vars only.
