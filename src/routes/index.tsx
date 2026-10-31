@@ -4,6 +4,7 @@ import { Accessibility, ArrowRight, AudioLines, FileText, History, Mic2, Sparkle
 import { SignalCanvas } from "@/components/voxnova/SignalCanvas";
 import { Reveal } from "@/components/voxnova/MotionSystem";
 import { Button } from "@/components/ui/button";
+import { LiquidGlass } from "@/components/ui/liquid-glass";
 import { EmptyState } from "@/components/voxnova/EmptyState";
 import { getVoiceChoice, type VoiceChoice } from "@/lib/theme";
 
@@ -38,9 +39,11 @@ function Dashboard() {
   useEffect(() => setVoice(getVoiceChoice()), []);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+    <div className="dashboard-liquid mx-auto max-w-6xl px-4 pb-20 sm:px-6">
       <section className="dashboard-hero relative overflow-hidden py-12">
         <SignalCanvas className="hero-signal pointer-events-none absolute inset-0 h-full w-full" />
+        <LiquidGlass radius={0} scale={28} aberration={3} bevelDepth={22} frost={0.6} tint={0.08}
+          aria-hidden className="dashboard-liquid-hero pointer-events-none absolute inset-0" />
         <div className="relative z-10">
           <span className="inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1 text-xs font-semibold text-primary">
             <Sparkles className="h-3.5 w-3.5" /> Next-Generation Intelligent Speech System
@@ -72,7 +75,7 @@ function Dashboard() {
       </section>
 
       <section className="grid gap-4 md:grid-cols-2 lg:grid-cols-3" aria-label="Dashboard overview">
-        <div className="glass-card p-5 lg:col-span-2">
+        <LiquidGlass radius={20} scale={22} aberration={2} bevelDepth={16} frost={0.8} tint={0.12} className="dashboard-liquid-card p-5 lg:col-span-2">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="flex items-center gap-2 text-base font-semibold">
               <History className="h-4 w-4 text-primary" /> Recent generations
@@ -89,9 +92,9 @@ function Dashboard() {
               </Link>
             }
           />
-        </div>
+        </LiquidGlass>
 
-        <div className="glass-card p-5">
+        <LiquidGlass radius={20} scale={22} aberration={2} bevelDepth={16} frost={0.8} tint={0.12} className="dashboard-liquid-card p-5">
           <h2 className="flex items-center gap-2 text-base font-semibold">
             <UserRound className="h-4 w-4 text-primary" /> Favorite voice
           </h2>
@@ -104,7 +107,7 @@ function Dashboard() {
           <Link to="/voices" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
             Manage voices <ArrowRight className="h-3.5 w-3.5" />
           </Link>
-        </div>
+        </LiquidGlass>
 
         {LANGUAGES.map((l) => (
           <div key={l.name} className="glass-card p-5">
