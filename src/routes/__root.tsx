@@ -12,6 +12,11 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { AppShell } from "@/components/voxnova/AppShell";
+import { Toaster } from "@/components/ui/sonner";
+
+// Applied before first paint so the dark-first theme never flashes.
+const THEME_INIT = `(function(){try{var t=localStorage.getItem("voxnova-theme");var d=t?t==="dark":true;var r=document.documentElement;r.classList.toggle("dark",d);r.classList.toggle("light",!d);var s=JSON.parse(localStorage.getItem("voxnova-display")||"{}");if(typeof s.textScale==="number")r.style.setProperty("--text-scale",String(s.textScale));if(s.highContrast)r.classList.add("high-contrast");if(s.reduceMotion)r.classList.add("reduce-motion");}catch(e){document.documentElement.classList.add("dark");}})()`;
 
 function NotFoundComponent() {
   return (
@@ -93,6 +98,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],
+    scripts: [{ children: THEME_INIT }],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -102,7 +108,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -119,8 +125,11 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <AppShell>
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Outlet />
+      </AppShell>
+      <Toaster richColors position="bottom-right" />
     </QueryClientProvider>
   );
 }

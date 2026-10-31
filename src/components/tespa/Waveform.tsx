@@ -4,7 +4,8 @@ export function Waveform({ bars = 40, active = true, className }: { bars?: numbe
   return (
     <div className={cn("flex h-24 items-center justify-center gap-1", className)} aria-hidden>
       {Array.from({ length: bars }).map((_, i) => {
-        const h = 30 + Math.abs(Math.sin(i * 0.55)) * 70;
+        // Rounded to 1 decimal so SSR and client markup match exactly.
+        const h = Math.round((30 + Math.abs(Math.sin(i * 0.55)) * 70) * 10) / 10;
         return (
           <span
             key={i}

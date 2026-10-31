@@ -8,11 +8,24 @@
 - [x] Emotion panel: emotion, confidence, category, prosody indicators
 - [x] Advanced audio controls: playback speed, volume, progress, download, regenerate, waveform
 
+## Premium UI transformation — Phase A (done)
+- [x] Dark-first design system: midnight navy, electric violet, cyan accent, thin borders
+- [x] Collapsible sidebar app shell (Dashboard, Studio, Voices, History, Documents, Accessibility, Settings) + mobile drawer
+- [x] Dashboard with bento grid, language cards, real voice summary, honest empty states
+- [x] Speech Studio moved to /studio: shimmer generate button, staged indeterminate loading, paste + drag-and-drop input, sonner notifications
+- [x] Audio player: real sample-based waveform with seek, copy link
+- [x] Documents page: TXT/DOCX upload, paragraph segmentation, read-aloud with progress, download
+- [x] Settings page: theme, text scale, high contrast, reduced motion (persisted)
+- [x] prefers-reduced-motion respected globally
+
+## Premium UI transformation — Phase B (next)
+- [ ] My Voices: real ElevenLabs voice cloning (create/preview/delete, consent-gated)
+- [ ] Recording timer + live recording waveform on My Voices
+
 ## Phase 2 — Speech History page (anonymous, database-backed)
 - [ ] Enable Lovable Cloud, history table
-- [ ] History page: replay, download, delete
+- [ ] History page: replay, download, delete, search/filter
 
 ## Phase 3 — Extras
 - [ ] Synchronized word highlighting (ElevenLabs timestamps)
 - [ ] Pronunciation assistance
-- [ ] Accessibility settings (font size, high contrast)

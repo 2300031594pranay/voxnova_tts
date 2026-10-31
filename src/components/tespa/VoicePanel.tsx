@@ -1,8 +1,9 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Mic, Square, Upload, Trash2, UserRound, ShieldCheck } from "lucide-react";
 import { Btn, Panel } from "./ui";
 import { cn } from "@/lib/utils";
 import { api, isBackendConfigured } from "@/lib/api";
+import { getVoiceChoice, setVoiceChoice } from "@/lib/theme";
 
 export function VoicePanel() {
   const [mode, setMode] = useState<"default" | "personal">("default");
@@ -14,6 +15,17 @@ export function VoicePanel() {
   const [status, setStatus] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
   const recRef = useRef<MediaRecorder | null>(null);
+
+  // Restore the saved choice so Studio, Voices and Dashboard stay in sync.
+  useEffect(() => {
+    const saved = getVoiceChoice();
+    setMode(saved.mode);
+    if (saved.name) setVoiceName(saved.name);
+  }, []);
+
+  useEffect(() => {
+    setVoiceChoice(voiceName ? { mode, name: voiceName } : { mode });
+  }, [mode, voiceName]);
 
   // Send the voice sample to the FastAPI backend when one is connected.
   const syncVoice = async (kind: "upload" | "record", blob: Blob, name: string) => {
@@ -56,7 +68,7 @@ export function VoicePanel() {
     }
   };
   const stopRec = () => { recRef.current?.stop(); setRecording(false); };
-  const remove = () => { if (voiceUrl) URL.revokeObjectURL(voiceUrl); setVoiceUrl(null); setVoiceName(""); setMode("default"); };
+  const remove = () => { if (voiceUrl) URL.revokeObjectURL(voiceUrl); setVoiceUrl(null); setVoiceName(""); setConsent(false); setMode("default"); };
 
   const personalActive = mode === "personal" && !!voiceUrl && consent;
 
