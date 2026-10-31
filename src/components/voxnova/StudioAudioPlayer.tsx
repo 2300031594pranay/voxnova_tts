@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { AudioLines, Check, Download, Languages, Loader2, Mic2, Pause, Play, RefreshCw, Smile, Volume2 } from "lucide-react";
+import { AudioLines, Check, Download, Languages, Link2, Loader2, Mic2, Pause, Play, RefreshCw, Smile, Volume2 } from "lucide-react";
+import { toast } from "sonner";
 import { motion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { LiveAudioSignal } from "./LiveAudioSignal";
@@ -71,7 +72,7 @@ export function StudioAudioPlayer({ src, stage, language, emotion, voice, onRege
         <AudioLines className={busy ? "h-14 w-14 animate-pulse-soft" : "h-14 w-14"} />
         <span>{busy ? "PROCESSING" : src ? "DECODING AUDIO" : "NO AUDIO YET"}</span>
       </div>}
-      <div className="player-frequency"><LiveAudioSignal audioRef={audioRef} active={playing && !busy} className="h-7 w-full" /></div>
+      <div className="player-frequency"><LiveAudioSignal audioRef={audioRef} active={playing && !busy} disposeOnUnmount className="h-7 w-full" /></div>
     </div>
     <div className="flex items-center justify-between text-xs tabular-nums text-muted-foreground"><span>{fmt(time)}</span><span>{duration ? fmt(duration) : "—:—"}</span></div>
     <div className="player-controls">
@@ -92,6 +93,11 @@ export function StudioAudioPlayer({ src, stage, language, emotion, voice, onRege
     {error && <p role="alert" className="mt-3 text-sm text-destructive">{error}</p>}
     <footer className="mt-5 flex items-center justify-between gap-2 border-t pt-4">
       <Button variant="ghost" size="sm" onClick={onRegenerate} disabled={!src || busy} className="text-muted-foreground"><RefreshCw />Regenerate</Button>
+      <Button variant="ghost" size="icon" aria-label="Copy audio link" title="Copy audio link" disabled={!src || busy} onClick={async () => {
+        if (!src) return;
+        try { await navigator.clipboard.writeText(src); toast.success("Audio link copied."); }
+        catch { toast.error("Couldn't copy the audio link."); }
+      }}><Link2 /></Button>
       <Button variant="outline" size="sm" onClick={download} disabled={!asset || busy}><Download />Download{asset && asset.format !== "Audio" ? ` ${asset.format}` : ""}</Button>
     </footer>
   </motion.section>;

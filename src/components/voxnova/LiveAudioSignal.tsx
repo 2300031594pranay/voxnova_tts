@@ -3,10 +3,18 @@ import { useQuietMotion } from "./MotionSystem";
 
 const audioGraphs = new WeakMap<HTMLMediaElement, { context: AudioContext; analyser: AnalyserNode }>();
 
-export function LiveAudioSignal({ audioRef, stream, active, className }: { audioRef?: RefObject<HTMLAudioElement | null>; stream?: MediaStream | null; active: boolean; className?: string }) {
+export function LiveAudioSignal({ audioRef, stream, active, className, disposeOnUnmount = false }: { audioRef?: RefObject<HTMLAudioElement | null>; stream?: MediaStream | null; active: boolean; className?: string; disposeOnUnmount?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reduced = useQuietMotion();
   const [unavailable, setUnavailable] = useState(false);
+  useEffect(() => {
+    const audio = audioRef?.current;
+    return () => {
+      if (!disposeOnUnmount || !audio) return;
+      const graph = audioGraphs.get(audio);
+      if (graph) { void graph.context.close(); audioGraphs.delete(audio); }
+    };
+  }, [audioRef, disposeOnUnmount]);
   useEffect(() => {
     const canvas = canvasRef.current;
     const paint = canvas?.getContext("2d");
