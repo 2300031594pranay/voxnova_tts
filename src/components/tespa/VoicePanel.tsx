@@ -24,7 +24,7 @@ export function VoicePanel() {
   }, []);
 
   useEffect(() => {
-    setVoiceChoice({ mode, name: voiceName || undefined });
+    setVoiceChoice(voiceName ? { mode, name: voiceName } : { mode });
   }, [mode, voiceName]);
 
   // Send the voice sample to the FastAPI backend when one is connected.
