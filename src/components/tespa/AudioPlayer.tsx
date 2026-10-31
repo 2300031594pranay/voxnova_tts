@@ -55,7 +55,7 @@ export function AudioPlayer({ src, onRegenerate }: { src: string | null; onRegen
         <div className="flex gap-2">
           <Btn onClick={onRegenerate} disabled={!src}><RefreshCw className="h-4 w-4" />Regenerate</Btn>
           <a
-            href={src ?? undefined} download="tespa-speech.mp3" aria-disabled={!src}
+            href={src ?? undefined} download="voxnova-speech.mp3" aria-disabled={!src}
             className={`inline-flex items-center gap-2 rounded-xl border bg-card px-4 py-2 text-sm font-semibold hover:bg-secondary ${!src ? "pointer-events-none opacity-50" : ""}`}
           >
             <Download className="h-4 w-4" />Download

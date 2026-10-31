@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 export function SiteHeader() {
   const [dark, setDark] = useState(false);
   useEffect(() => {
-    const saved = localStorage.getItem("tespa-theme") === "dark";
+    const saved = localStorage.getItem("voxnova-theme") === "dark";
     setDark(saved);
     document.documentElement.classList.toggle("dark", saved);
   }, []);
@@ -13,7 +13,7 @@ export function SiteHeader() {
     const next = !dark;
     setDark(next);
     document.documentElement.classList.toggle("dark", next);
-    localStorage.setItem("tespa-theme", next ? "dark" : "light");
+    localStorage.setItem("voxnova-theme", next ? "dark" : "light");
   };
   const nav = [
     { to: "/", label: "Home" },
@@ -29,9 +29,9 @@ export function SiteHeader() {
             <AudioLines className="h-5 w-5" aria-hidden />
           </span>
           <span className="leading-tight">
-            <span className="block font-display text-lg font-bold">TESPA</span>
+            <span className="block font-display text-lg font-bold">VOXNOVA</span>
             <span className="hidden text-xs text-muted-foreground sm:block">
-              AI-Powered Expressive Multilingual Text-to-Speech
+              Voice Experience and Language Intelligence Assistant
             </span>
           </span>
         </Link>

@@ -4,10 +4,10 @@ import { SiteHeader } from "@/components/tespa/SiteHeader";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About TESPA — Expressive Multilingual TTS" },
-      { name: "description", content: "TESPA is a capstone project bringing expressive, emotion-aware multilingual speech to English, Telugu and Hindi." },
-      { property: "og:title", content: "About TESPA" },
-      { property: "og:description", content: "The story and pipeline behind TESPA's expressive multilingual text-to-speech." },
+      { title: "About VOXNOVA — Next-Generation Intelligent Speech System" },
+      { name: "description", content: "VOXNOVA (Voice Experience and Language Intelligence Assistant) brings expressive, emotion-aware multilingual speech to English, Telugu and Hindi." },
+      { property: "og:title", content: "About VOXNOVA" },
+      { property: "og:description", content: "The story and pipeline behind VOXNOVA's expressive multilingual text-to-speech." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -22,9 +22,9 @@ function About() {
     <div className="min-h-screen">
       <SiteHeader />
       <main className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
-        <h1 className="text-4xl font-bold">About <span className="text-gradient">TESPA</span></h1>
+        <h1 className="text-4xl font-bold">About <span className="text-gradient">VOXNOVA</span></h1>
         <p className="mt-4 text-lg text-muted-foreground">
-          AI-Powered Expressive Multilingual Text-to-Speech System for Enhanced Digital Accessibility — a final-year capstone project.
+          VOXNOVA — Voice Experience and Language Intelligence Assistant. A Next-Generation Intelligent Speech System for enhanced digital accessibility.
         </p>
         <ol className="mt-10 grid gap-3 sm:grid-cols-2">
           {steps.map((s, i) => (
