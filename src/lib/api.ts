@@ -2,7 +2,7 @@
 // Every backend HTTP call lives here — UI components never call fetch() directly.
 // The backend URL comes from VITE_API_BASE_URL (see .env.example).
 
-const BASE = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
+const BASE = (import.meta.env["VITE_API_BASE_URL"] ?? "").replace(/\/+$/, "");
 
 export function isBackendConfigured(): boolean {
   return BASE.length > 0;

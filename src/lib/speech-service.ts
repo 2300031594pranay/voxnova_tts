@@ -8,7 +8,7 @@ import type { Analysis } from "./speech.functions";
 
 type TargetLang = "English" | "Telugu" | "Hindi";
 type AnalyzeFn = (args: { data: { text: string; targetLang: TargetLang } }) => Promise<Analysis>;
-type SynthFn = (args: { data: { text: string; voiceId?: string } }) => Promise<{ audioBase64: string; mimeType: string }>;
+type SynthFn = (args: { data: { text: string; voiceId?: string | undefined } }) => Promise<{ audioBase64: string; mimeType: string }>;
 
 export async function analyze(text: string, targetLang: TargetLang, fallback: AnalyzeFn): Promise<Analysis> {
   if (isBackendConfigured()) {
