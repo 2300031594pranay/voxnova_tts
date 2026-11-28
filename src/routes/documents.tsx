@@ -77,7 +77,7 @@ function Documents() {
     setLoading(true);
     setError("");
     try {
-      const url = await synthesize(paragraphs[i] ?? "", undefined, synthFn);
+      const url = await synthesize(paragraphs[i] ?? "", undefined, synthFn, undefined, "English");
       setAudio((prev) => ({ ...prev, [i]: url }));
       return url;
     } catch (e) {

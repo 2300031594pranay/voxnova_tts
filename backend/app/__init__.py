@@ -1,0 +1,1 @@
+"""VOXNOVA backend application package."""

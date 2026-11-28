@@ -1,0 +1,40 @@
+
+class Shape {
+
+    public double area(double side) {
+        if (side <= 0)
+            throw new IllegalArgumentException("Side must be positive.");
+        return side * side;
+    }
+
+    public double area(double length, double width) {
+        if (length <= 0 || width <= 0)
+            throw new IllegalArgumentException("Length and width must be positive.");
+        return length * width;
+    }
+
+    public double area(float radius) {
+        if (radius <= 0)
+            throw new IllegalArgumentException("Radius must be positive.");
+        return Math.PI * radius * radius;
+    }
+}
+
+class AreaCalculator extends Shape {
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        try {
+            AreaCalculator calc = new AreaCalculator();
+
+            System.out.println("Area of Square: " + calc.area(5.0));
+            System.out.println("Area of Rectangle: " + calc.area(4.0, 6.0));
+            System.out.println("Area of Circle: " + calc.area(3.0f));
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}

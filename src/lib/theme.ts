@@ -53,6 +53,7 @@ export function applyDisplaySettings(s: DisplaySettings) {
 export interface VoiceChoice {
   mode: "default" | "personal";
   name?: string;
+  voiceId?: string;
 }
 const VOICE_KEY = "voxnova-voice";
 

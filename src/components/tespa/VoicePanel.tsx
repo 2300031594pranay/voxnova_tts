@@ -23,6 +23,27 @@ export function VoicePanel() {
   const startedRef = useRef(0);
   const [seconds, setSeconds] = useState(0);
   const [stream, setStream] = useState<MediaStream | null>(null);
+  const [voices, setVoices] = useState<import("@/lib/api").VoiceInfo[]>([]);
+  const [activeVoiceId, setActiveVoiceId] = useState("default");
+  const [pendingRecording, setPendingRecording] = useState<Blob | null>(null);
+  const [uploading, setUploading] = useState(false);
+
+  const refreshVoices = async () => {
+    if (!isBackendConfigured()) return;
+    try {
+      const available = await api.listVoices();
+      setVoices(available);
+      const choice = getVoiceChoice();
+      if (choice.voiceId && choice.voiceId !== "default" && !available.some((voice) => voice.voice_id === choice.voiceId)) {
+        setMode("default");
+        setVoiceChoice({ mode: "default" });
+        setActiveVoiceId("default");
+        setStatus("The saved voice was unavailable. Default AI Voice is active.");
+      }
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : "Couldn't load saved voices.");
+    }
+  };
 
   useEffect(() => {
     if (!recording) return;
@@ -40,22 +61,29 @@ export function VoicePanel() {
     const saved = getVoiceChoice();
     setMode(saved.mode);
     if (saved.name) setVoiceName(saved.name);
+    setActiveVoiceId(saved.voiceId ?? "default");
+    void refreshVoices();
   }, []);
 
   useEffect(() => {
-    setVoiceChoice(voiceName ? { mode, name: voiceName } : { mode });
-  }, [mode, voiceName]);
+    setVoiceChoice({
+      mode,
+      name: voiceName || undefined,
+      voiceId: mode === "default" ? "default" : activeVoiceId,
+    });
+  }, [mode, voiceName, activeVoiceId]);
 
   // Send the voice sample to the FastAPI backend when one is connected.
   const syncVoice = async (kind: "upload" | "record", blob: Blob, name: string) => {
     if (!isBackendConfigured()) return;
     setStatus("Saving voice to the backend...");
     try {
-      if (kind === "upload") {
-        await api.uploadVoice(blob instanceof File ? blob : new File([blob], name));
-      } else {
-        await api.recordVoice(blob, "recording.webm");
-      }
+      const saved = kind === "upload"
+        ? await api.uploadVoice(blob instanceof File ? blob : new File([blob], name, { type: "audio/wav" }))
+        : await api.recordVoice(blob, blob.type.includes("wav") ? "recording.wav" : "recording.webm");
+      setActiveVoiceId(saved.voice_id);
+      setVoiceName(saved.name);
+      await refreshVoices();
       setStatus("Voice saved to the backend.");
     } catch (e) {
       setStatus(e instanceof Error ? e.message : "Couldn't save the voice to the backend.");
@@ -70,6 +98,10 @@ export function VoicePanel() {
 
   const startRec = async () => {
     setErr("");
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
+      setErr("Voice recording is not supported by this browser.");
+      return;
+    }
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       streamRef.current = stream;
@@ -77,7 +109,8 @@ export function VoicePanel() {
       cancelledRef.current = false;
       startedRef.current = performance.now();
       setSeconds(0);
-      const rec = new MediaRecorder(stream);
+      const preferredType = ["audio/wav", "audio/webm;codecs=opus", "audio/webm"].find((type) => MediaRecorder.isTypeSupported(type));
+      const rec = new MediaRecorder(stream, preferredType ? { mimeType: preferredType } : undefined);
       const chunks: Blob[] = [];
       rec.ondataavailable = (e) => chunks.push(e.data);
       rec.onstop = () => {
@@ -87,7 +120,7 @@ export function VoicePanel() {
         if (cancelledRef.current) return;
         const blob = new Blob(chunks, { type: rec.mimeType });
         setVoice(blob, "Recorded voice");
-        void syncVoice("record", blob, "recording.webm");
+        setPendingRecording(blob);
       };
       rec.start(); recRef.current = rec; setRecording(true);
     } catch {
@@ -96,7 +129,29 @@ export function VoicePanel() {
   };
   const stopRec = () => { if (recRef.current?.state === "recording") recRef.current.stop(); setRecording(false); };
   const cancelRec = () => { cancelledRef.current = true; stopRec(); };
-  const remove = () => { if (voiceUrl) URL.revokeObjectURL(voiceUrl); setVoiceUrl(null); setVoiceName(""); setConsent(false); setMode("default"); };
+  const remove = () => { if (voiceUrl) URL.revokeObjectURL(voiceUrl); setVoiceUrl(null); setVoiceName(""); setPendingRecording(null); setConsent(false); setMode("default"); setActiveVoiceId("default"); };
+  const saveRecording = () => {
+    if (!pendingRecording) return;
+    void syncVoice("record", pendingRecording, "Recorded voice");
+  };
+  const selectVoice = (voiceId: string, name: string) => {
+    setMode("personal");
+    setActiveVoiceId(voiceId);
+    setVoiceName(name);
+    setConsent(true);
+    setStatus(`${name} selected.`);
+  };
+  const deleteVoice = async (voiceId: string) => {
+    if (!isBackendConfigured()) return;
+    try {
+      await api.deleteVoice(voiceId);
+      if (activeVoiceId === voiceId) remove();
+      await refreshVoices();
+      setStatus("Custom voice deleted.");
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : "Couldn't delete the custom voice.");
+    }
+  };
 
   const personalActive = mode === "personal" && !!voiceUrl && consent;
 
@@ -105,7 +160,7 @@ export function VoicePanel() {
       title="Favorite Voice" icon={<UserRound className="h-4 w-4" />}
       action={
         <span className={cn("rounded-full px-2.5 py-1 text-xs font-semibold", personalActive ? "bg-success/15 text-success" : "bg-secondary text-muted-foreground")}>
-          {personalActive ? "Personal voice active" : "Default voice active"}
+          {personalActive ? `${voiceName || "Personal voice"} active` : "Default AI Voice active"}
         </span>
       }
     >
@@ -116,14 +171,14 @@ export function VoicePanel() {
             className={cn("block h-auto whitespace-normal rounded-xl border p-3 text-left text-sm transition-all", mode === m ? "border-primary bg-secondary shadow-glow" : "bg-background/60 hover:bg-secondary")}
           >
             <div className="font-semibold">{m === "default" ? "Default voice" : "My voice"}</div>
-            <div className="text-xs text-muted-foreground">{m === "default" ? "Natural studio voice" : "Upload or record a sample"}</div>
+            <div className="text-xs text-muted-foreground">{m === "default" ? "Default AI Voice • XTTS reference" : "Upload or record a sample"}</div>
           </Button>
         ))}
       </div>
 
       {mode === "personal" && (
         <div className="mt-4 space-y-3">
-          <input ref={fileRef} type="file" accept="audio/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) { setVoice(f, f.name); void syncVoice("upload", f, f.name); } e.target.value = ""; }} />
+          <input ref={fileRef} type="file" accept=".wav,audio/wav" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) { setUploading(true); setErr(""); setVoice(f, f.name); void syncVoice("upload", f, f.name).finally(() => setUploading(false)); } e.target.value = ""; }} />
           <div className="flex flex-wrap gap-2">
             <Btn disabled={recording} onClick={() => fileRef.current?.click()}><Upload className="h-4 w-4" />{voiceUrl ? "Replace voice" : "Upload my voice"}</Btn>
             {recording
@@ -132,6 +187,13 @@ export function VoicePanel() {
             {recording && <Btn onClick={cancelRec}><X className="h-4 w-4" />Cancel</Btn>}
             {voiceUrl && <Btn disabled={recording} variant="danger" onClick={remove}><Trash2 className="h-4 w-4" />Remove</Btn>}
           </div>
+          {pendingRecording && !recording && (
+            <div className="flex gap-2">
+              <Btn disabled={uploading} onClick={saveRecording}>Save recording</Btn>
+              <Btn variant="danger" onClick={() => { setPendingRecording(null); setVoiceUrl(null); }}>Discard</Btn>
+            </div>
+          )}
+          {uploading && <p role="status" className="text-sm text-muted-foreground">Uploading and validating voice…</p>}
           <AnimatePresence>{recording && <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="recording-state border-y py-3">
             <div role="status" className="flex items-center gap-2 text-sm text-destructive"><Mic className="h-4 w-4 animate-pulse-soft" /><span>Recording</span><span className="ml-auto tabular-nums">{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}</span></div>
             <LiveAudioSignal stream={stream} active={recording} className="mt-2 h-12" />
@@ -143,6 +205,20 @@ export function VoicePanel() {
               <div className="mb-2 text-xs text-muted-foreground">Preview: {voiceName}</div>
               <audio controls src={voiceUrl} className="w-full" />
             </motion.div>
+          )}
+          {voices.some((voice) => voice.voice_type === "custom") && (
+            <div className="space-y-2">
+              <div className="text-xs font-semibold text-muted-foreground">Saved voices</div>
+              {voices.filter((voice) => voice.voice_type === "custom").map((voice) => (
+                <div key={voice.voice_id} className="flex items-center gap-2 rounded-xl border bg-background/60 p-2">
+                  <button type="button" className="min-w-0 flex-1 text-left text-sm" onClick={() => selectVoice(voice.voice_id, voice.name)}>
+                    <span className="block truncate font-medium">{voice.name}</span>
+                    <span className="text-xs text-muted-foreground">{activeVoiceId === voice.voice_id ? "Selected" : "Select voice"}</span>
+                  </button>
+                  <Btn variant="danger" onClick={() => void deleteVoice(voice.voice_id)}><Trash2 className="h-4 w-4" /></Btn>
+                </div>
+              ))}
+            </div>
           )}
           <label className="flex items-start gap-2 rounded-xl bg-accent/60 p-3 text-xs text-accent-foreground">
             <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 accent-primary" />

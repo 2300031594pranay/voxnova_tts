@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { Copy, Check, Languages, Loader2, Pencil, RefreshCw, Sparkles, Volume2, X, FileText, Upload, ClipboardPaste } from "lucide-react";
@@ -15,6 +15,7 @@ import { analyze, synthesize } from "@/lib/speech-service";
 import { cn } from "@/lib/utils";
 import { motion } from "motion/react";
 import { Waveform } from "@/components/tespa/Waveform";
+import { getVoiceChoice } from "@/lib/theme";
 
 export const Route = createFileRoute("/studio")({
   head: () => ({
@@ -46,8 +47,13 @@ function Studio() {
   const [copied, setCopied] = useState(false);
   const [dragging, setDragging] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+  const audioUrlRef = useRef<string | null>(null);
   const analyzeFn = useServerFn(analyzeText);
   const synthFn = useServerFn(synthesizeSpeech);
+
+  useEffect(() => () => {
+    if (audioUrlRef.current) URL.revokeObjectURL(audioUrlRef.current);
+  }, []);
 
   const words = text.trim() ? text.trim().split(/\s+/).length : 0;
   const busy = stage !== "" && stage !== "done";
@@ -120,7 +126,12 @@ function Studio() {
     const speakText = a.translation.trim() || text.trim();
     setStage("speaking");
     try {
-      const url = await synthesize(speakText, undefined, synthFn);
+      const voiceChoice = getVoiceChoice();
+      const voiceId = voiceChoice.mode === "personal" ? voiceChoice.voiceId : "default";
+      const voiceName = voiceChoice.mode === "personal" ? voiceChoice.name : "Default AI Voice";
+      const url = await synthesize(speakText, voiceId, synthFn, text.trim(), lang, a.emotion, voiceName);
+      if (audioUrlRef.current) URL.revokeObjectURL(audioUrlRef.current);
+      audioUrlRef.current = url;
       setAudio(url);
       setAudioMetadata({ language: lang, emotion: a.emotion, voice: isBackendConfigured() ? "Backend default" : "Sarah" });
       setStage("done");

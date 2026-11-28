@@ -1,0 +1,36 @@
+language,text,expected_label,example_type
+English,I just got the promotion I have worked toward all year!,Happy,long
+English,Your surprise party made my whole evening brighter.,Happy,short
+English,We finally reached the mountain summit; everyone was laughing and cheering.,Happy,mixed
+English,"I am glad we spoke, even though I was nervous before calling.",Happy,ambiguous
+English,The little café remembered my favorite order.,Happy,everyday
+English,I cannot stop thinking about the people we lost.,Sad,long
+English,The empty room feels unbearably lonely tonight.,Sad,short
+English,I am disappointed that the plan failed and relieved that nobody was hurt.,Sad,mixed
+English,It was raining when I heard the news.,Sad,ambiguous
+English,The birthday card arrived a week too late.,Sad,everyday
+English,This charge is wrong and I want it removed now!,Angry,short
+English,"After three ignored requests, their silence feels deliberately disrespectful.",Angry,long
+English,I am frustrated but trying not to shout at the customer service desk.,Angry,mixed
+English,You promised you would be there on time.,Angry,ambiguous
+English,My bicycle was scratched while it was locked outside the office.,Angry,everyday
+English,I keep imagining what could go wrong on this flight.,Fear,short
+English,Walking alone through the unfamiliar station after dark makes me uneasy.,Fear,long
+English,I am excited about the interview but terrified that I will freeze.,Fear,mixed
+English,That sound came from the empty hallway again.,Fear,ambiguous
+English,Please check that the stove is completely off.,Fear,everyday
+English,We have been chosen for the national showcase; I can barely believe it!,Excited,short
+English,The concert starts tonight and every song feels like an adventure.,Excited,long
+English,I am thrilled to begin yet worried about leaving home.,Excited,mixed
+English,My team just sent the results.,Excited,ambiguous
+English,The parcel has a delivery window of ten minutes!,Excited,everyday
+English,I am sitting quietly and letting the tension leave my shoulders.,Calm,long
+English,The lake is perfectly still this morning.,Calm,short
+English,I am calm but disappointed that we had to cancel.,Calm,mixed
+English,Take your time; there is no need to rush.,Calm,ambiguous
+English,"I finished my tea, closed the laptop, and opened the window.",Calm,everyday
+English,The meeting starts at ten tomorrow.,Neutral,short
+English,"The report contains three sections: sales, operations, and forecasts.",Neutral,long
+English,I can go either way depending on the traffic.,Neutral,ambiguous
+English,"The train was delayed, so I waited at platform two.",Neutral,everyday
+English,Please send me the document when it is ready.,Neutral,mixed

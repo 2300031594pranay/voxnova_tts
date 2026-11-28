@@ -36,9 +36,18 @@ export async function analyze(text: string, targetLang: TargetLang, fallback: An
 }
 
 // Returns a playable audio URL (blob URL from the backend, data URI from the built-in engine).
-export async function synthesize(text: string, voiceId: string | undefined, fallback: SynthFn): Promise<string> {
+export async function synthesize(
+  text: string,
+  voiceId: string | undefined,
+  fallback: SynthFn,
+  sourceText: string | undefined,
+  targetLang: TargetLang,
+  emotion?: string,
+  voiceName?: string,
+): Promise<string> {
   if (isBackendConfigured()) {
-    const blob = await api.generateSpeech(text, voiceId);
+    const blob = await api.generateSpeech(text, voiceId, sourceText, targetLang, emotion, voiceName);
+    if (typeof window !== "undefined") window.dispatchEvent(new Event("voxnova:history-updated"));
     return URL.createObjectURL(blob);
   }
   const s = await fallback({ data: { text, voiceId } });

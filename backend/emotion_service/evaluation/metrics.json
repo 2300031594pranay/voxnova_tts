@@ -1,0 +1,1419 @@
+{
+  "model_id": "Horizon-Labs/multilingual-emotions-base",
+  "load": {
+    "load_seconds": 6.391537,
+    "device": "cuda",
+    "cuda_available": true,
+    "wall_clock_seconds": 6.391596
+  },
+  "compatibility": {
+    "python": "3.12.3",
+    "torch": "2.8.0+cu128",
+    "torch_cuda": "12.8",
+    "cuda_available": true,
+    "transformers": "5.17.0",
+    "tokenizers": "0.23.3",
+    "numpy": "2.5.4",
+    "modernbert_available": true
+  },
+  "languages": {
+    "English": {
+      "sample_count": 35,
+      "accuracy": 0.45714285714285713,
+      "macro": {
+        "precision": 0.5971177944862155,
+        "recall": 0.4571428571428572,
+        "f1": 0.4529478458049887
+      },
+      "per_category": {
+        "Happy": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285715,
+          "support": 5
+        },
+        "Sad": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6666666666666665,
+          "support": 5
+        },
+        "Angry": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285715,
+          "support": 5
+        },
+        "Fear": {
+          "precision": 0.5,
+          "recall": 0.4,
+          "f1": 0.4444444444444445,
+          "support": 5
+        },
+        "Excited": {
+          "precision": 0.6666666666666666,
+          "recall": 0.4,
+          "f1": 0.5,
+          "support": 5
+        },
+        "Calm": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        "Neutral": {
+          "precision": 0.2631578947368421,
+          "recall": 1.0,
+          "f1": 0.4166666666666667,
+          "support": 5
+        },
+        "Unmapped": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "macro_definition": "Arithmetic mean of the seven VOXNOVA categories (Happy, Sad, Angry, Fear, Excited, Calm, Neutral). Calm and other zero-support categories are scored as zero when no predictions exist. Unmapped is excluded.",
+      "confusion_matrix": {
+        "Happy": {
+          "Happy": 2,
+          "Sad": 0,
+          "Angry": 0,
+          "Fear": 1,
+          "Excited": 1,
+          "Calm": 0,
+          "Neutral": 0,
+          "Unmapped": 1
+        },
+        "Sad": {
+          "Happy": 0,
+          "Sad": 3,
+          "Angry": 0,
+          "Fear": 0,
+          "Excited": 0,
+          "Calm": 0,
+          "Neutral": 2,
+          "Unmapped": 0
+        },
+        "Angry": {
+          "Happy": 0,
+          "Sad": 0,
+          "Angry": 2,
+          "Fear": 0,
+          "Excited": 0,
+          "Calm": 0,
+          "Neutral": 3,
+          "Unmapped": 0
+        },
+        "Fear": {
+          "Happy": 0,
+          "Sad": 0,
+          "Angry": 0,
+          "Fear": 2,
+          "Excited": 0,
+          "Calm": 0,
+          "Neutral": 3,
+          "Unmapped": 0
+        },
+        "Excited": {
+          "Happy": 0,
+          "Sad": 0,
+          "Angry": 0,
+          "Fear": 1,
+          "Excited": 2,
+          "Calm": 0,
+          "Neutral": 2,
+          "Unmapped": 0
+        },
+        "Calm": {
+          "Happy": 0,
+          "Sad": 1,
+          "Angry": 0,
+          "Fear": 0,
+          "Excited": 0,
+          "Calm": 0,
+          "Neutral": 4,
+          "Unmapped": 0
+        },
+        "Neutral": {
+          "Happy": 0,
+          "Sad": 0,
+          "Angry": 0,
+          "Fear": 0,
+          "Excited": 0,
+          "Calm": 0,
+          "Neutral": 5,
+          "Unmapped": 0
+        }
+      },
+      "unmapped_positive_label_counts": {
+        "caring": 2,
+        "surprise": 1
+      },
+      "records": [
+        {
+          "text": "I just got the promotion I have worked toward all year!",
+          "expected": "Happy",
+          "predicted": "Excited",
+          "example_type": "long",
+          "positive_labels": [
+            "excitement"
+          ]
+        },
+        {
+          "text": "Your surprise party made my whole evening brighter.",
+          "expected": "Happy",
+          "predicted": "Unmapped",
+          "example_type": "short",
+          "positive_labels": []
+        },
+        {
+          "text": "We finally reached the mountain summit; everyone was laughing and cheering.",
+          "expected": "Happy",
+          "predicted": "Happy",
+          "example_type": "mixed",
+          "positive_labels": [
+            "amusement",
+            "joy"
+          ]
+        },
+        {
+          "text": "I am glad we spoke, even though I was nervous before calling.",
+          "expected": "Happy",
+          "predicted": "Fear",
+          "example_type": "ambiguous",
+          "positive_labels": [
+            "joy",
+            "nervousness"
+          ]
+        },
+        {
+          "text": "The little café remembered my favorite order.",
+          "expected": "Happy",
+          "predicted": "Happy",
+          "example_type": "everyday",
+          "positive_labels": [
+            "joy"
+          ]
+        },
+        {
+          "text": "I cannot stop thinking about the people we lost.",
+          "expected": "Sad",
+          "predicted": "Sad",
+          "example_type": "long",
+          "positive_labels": [
+            "sadness"
+          ]
+        },
+        {
+          "text": "The empty room feels unbearably lonely tonight.",
+          "expected": "Sad",
+          "predicted": "Sad",
+          "example_type": "short",
+          "positive_labels": [
+            "sadness"
+          ]
+        },
+        {
+          "text": "I am disappointed that the plan failed and relieved that nobody was hurt.",
+          "expected": "Sad",
+          "predicted": "Sad",
+          "example_type": "mixed",
+          "positive_labels": [
+            "disappointment",
+            "joy",
+            "relief"
+          ]
+        },
+        {
+          "text": "It was raining when I heard the news.",
+          "expected": "Sad",
+          "predicted": "Neutral",
+          "example_type": "ambiguous",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "The birthday card arrived a week too late.",
+          "expected": "Sad",
+          "predicted": "Neutral",
+          "example_type": "everyday",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "This charge is wrong and I want it removed now!",
+          "expected": "Angry",
+          "predicted": "Angry",
+          "example_type": "short",
+          "positive_labels": [
+            "annoyance",
+            "disapproval"
+          ]
+        },
+        {
+          "text": "After three ignored requests, their silence feels deliberately disrespectful.",
+          "expected": "Angry",
+          "predicted": "Neutral",
+          "example_type": "long",
+          "positive_labels": [
+            "annoyance",
+            "neutral"
+          ]
+        },
+        {
+          "text": "I am frustrated but trying not to shout at the customer service desk.",
+          "expected": "Angry",
+          "predicted": "Angry",
+          "example_type": "mixed",
+          "positive_labels": [
+            "anger",
+            "annoyance",
+            "disappointment"
+          ]
+        },
+        {
+          "text": "You promised you would be there on time.",
+          "expected": "Angry",
+          "predicted": "Neutral",
+          "example_type": "ambiguous",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "My bicycle was scratched while it was locked outside the office.",
+          "expected": "Angry",
+          "predicted": "Neutral",
+          "example_type": "everyday",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "I keep imagining what could go wrong on this flight.",
+          "expected": "Fear",
+          "predicted": "Neutral",
+          "example_type": "short",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "Walking alone through the unfamiliar station after dark makes me uneasy.",
+          "expected": "Fear",
+          "predicted": "Fear",
+          "example_type": "long",
+          "positive_labels": [
+            "nervousness"
+          ]
+        },
+        {
+          "text": "I am excited about the interview but terrified that I will freeze.",
+          "expected": "Fear",
+          "predicted": "Fear",
+          "example_type": "mixed",
+          "positive_labels": [
+            "excitement",
+            "fear",
+            "nervousness"
+          ]
+        },
+        {
+          "text": "That sound came from the empty hallway again.",
+          "expected": "Fear",
+          "predicted": "Neutral",
+          "example_type": "ambiguous",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "Please check that the stove is completely off.",
+          "expected": "Fear",
+          "predicted": "Neutral",
+          "example_type": "everyday",
+          "positive_labels": [
+            "caring",
+            "neutral"
+          ]
+        },
+        {
+          "text": "We have been chosen for the national showcase; I can barely believe it!",
+          "expected": "Excited",
+          "predicted": "Excited",
+          "example_type": "short",
+          "positive_labels": [
+            "excitement",
+            "surprise"
+          ]
+        },
+        {
+          "text": "The concert starts tonight and every song feels like an adventure.",
+          "expected": "Excited",
+          "predicted": "Excited",
+          "example_type": "long",
+          "positive_labels": [
+            "excitement",
+            "neutral"
+          ]
+        },
+        {
+          "text": "I am thrilled to begin yet worried about leaving home.",
+          "expected": "Excited",
+          "predicted": "Fear",
+          "example_type": "mixed",
+          "positive_labels": [
+            "joy",
+            "nervousness"
+          ]
+        },
+        {
+          "text": "My team just sent the results.",
+          "expected": "Excited",
+          "predicted": "Neutral",
+          "example_type": "ambiguous",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "The parcel has a delivery window of ten minutes!",
+          "expected": "Excited",
+          "predicted": "Neutral",
+          "example_type": "everyday",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "I am sitting quietly and letting the tension leave my shoulders.",
+          "expected": "Calm",
+          "predicted": "Neutral",
+          "example_type": "long",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "The lake is perfectly still this morning.",
+          "expected": "Calm",
+          "predicted": "Neutral",
+          "example_type": "short",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "I am calm but disappointed that we had to cancel.",
+          "expected": "Calm",
+          "predicted": "Sad",
+          "example_type": "mixed",
+          "positive_labels": [
+            "disappointment"
+          ]
+        },
+        {
+          "text": "Take your time; there is no need to rush.",
+          "expected": "Calm",
+          "predicted": "Neutral",
+          "example_type": "ambiguous",
+          "positive_labels": [
+            "caring",
+            "neutral"
+          ]
+        },
+        {
+          "text": "I finished my tea, closed the laptop, and opened the window.",
+          "expected": "Calm",
+          "predicted": "Neutral",
+          "example_type": "everyday",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "The meeting starts at ten tomorrow.",
+          "expected": "Neutral",
+          "predicted": "Neutral",
+          "example_type": "short",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "The report contains three sections: sales, operations, and forecasts.",
+          "expected": "Neutral",
+          "predicted": "Neutral",
+          "example_type": "long",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "I can go either way depending on the traffic.",
+          "expected": "Neutral",
+          "predicted": "Neutral",
+          "example_type": "ambiguous",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "The train was delayed, so I waited at platform two.",
+          "expected": "Neutral",
+          "predicted": "Neutral",
+          "example_type": "everyday",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "Please send me the document when it is ready.",
+          "expected": "Neutral",
+          "predicted": "Neutral",
+          "example_type": "mixed",
+          "positive_labels": [
+            "neutral"
+          ]
+        }
+      ],
+      "evaluation_seconds": 0.84896
+    },
+    "Hindi": {
+      "sample_count": 35,
+      "accuracy": 0.45714285714285713,
+      "macro": {
+        "precision": 0.6090225563909775,
+        "recall": 0.4571428571428572,
+        "f1": 0.44557823129251695
+      },
+      "per_category": {
+        "Happy": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.7499999999999999,
+          "support": 5
+        },
+        "Sad": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6666666666666665,
+          "support": 5
+        },
+        "Angry": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6666666666666665,
+          "support": 5
+        },
+        "Fear": {
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1": 0.33333333333333337,
+          "support": 5
+        },
+        "Excited": {
+          "precision": 0.5,
+          "recall": 0.2,
+          "f1": 0.28571428571428575,
+          "support": 5
+        },
+        "Calm": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        "Neutral": {
+          "precision": 0.2631578947368421,
+          "recall": 1.0,
+          "f1": 0.4166666666666667,
+          "support": 5
+        },
+        "Unmapped": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "macro_definition": "Arithmetic mean of the seven VOXNOVA categories (Happy, Sad, Angry, Fear, Excited, Calm, Neutral). Calm and other zero-support categories are scored as zero when no predictions exist. Unmapped is excluded.",
+      "confusion_matrix": {
+        "Happy": {
+          "Happy": 3,
+          "Sad": 0,
+          "Angry": 0,
+          "Fear": 0,
+          "Excited": 0,
+          "Calm": 0,
+          "Neutral": 1,
+          "Unmapped": 1
+        },
+        "Sad": {
+          "Happy": 0,
+          "Sad": 3,
+          "Angry": 0,
+          "Fear": 0,
+          "Excited": 0,
+          "Calm": 0,
+          "Neutral": 2,
+          "Unmapped": 0
+        },
+        "Angry": {
+          "Happy": 0,
+          "Sad": 0,
+          "Angry": 3,
+          "Fear": 0,
+          "Excited": 0,
+          "Calm": 0,
+          "Neutral": 2,
+          "Unmapped": 0
+        },
+        "Fear": {
+          "Happy": 0,
+          "Sad": 0,
+          "Angry": 1,
+          "Fear": 1,
+          "Excited": 1,
+          "Calm": 0,
+          "Neutral": 2,
+          "Unmapped": 0
+        },
+        "Excited": {
+          "Happy": 0,
+          "Sad": 0,
+          "Angry": 0,
+          "Fear": 0,
+          "Excited": 1,
+          "Calm": 0,
+          "Neutral": 3,
+          "Unmapped": 1
+        },
+        "Calm": {
+          "Happy": 0,
+          "Sad": 1,
+          "Angry": 0,
+          "Fear": 0,
+          "Excited": 0,
+          "Calm": 0,
+          "Neutral": 4,
+          "Unmapped": 0
+        },
+        "Neutral": {
+          "Happy": 0,
+          "Sad": 0,
+          "Angry": 0,
+          "Fear": 0,
+          "Excited": 0,
+          "Calm": 0,
+          "Neutral": 5,
+          "Unmapped": 0
+        }
+      },
+      "unmapped_positive_label_counts": {
+        "caring": 1,
+        "surprise": 1
+      },
+      "records": [
+        {
+          "text": "मुझे आज अपने काम के लिए मिली पदोन्नति की खुशी है!",
+          "expected": "Happy",
+          "predicted": "Happy",
+          "example_type": "long",
+          "positive_labels": [
+            "joy"
+          ]
+        },
+        {
+          "text": "तुम्हारी अचानक छोटी-सी पार्टी ने मेरा पूरा दिन बना दिया।",
+          "expected": "Happy",
+          "predicted": "Unmapped",
+          "example_type": "short",
+          "positive_labels": []
+        },
+        {
+          "text": "पहाड़ की चोटी पर पहुँचकर हम सब हँस रहे थे और तालियाँ बजा रहे थे।",
+          "expected": "Happy",
+          "predicted": "Happy",
+          "example_type": "mixed",
+          "positive_labels": [
+            "amusement"
+          ]
+        },
+        {
+          "text": "फोन करने से पहले मैं घबराया हुआ था लेकिन बात करके अच्छा लगा।",
+          "expected": "Happy",
+          "predicted": "Happy",
+          "example_type": "ambiguous",
+          "positive_labels": [
+            "joy"
+          ]
+        },
+        {
+          "text": "पुरानी दुकान वाले ने मेरी पसंद की चाय बना दी।",
+          "expected": "Happy",
+          "predicted": "Neutral",
+          "example_type": "everyday",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "जिन लोगों को हमने खोया है उनके बारे में सोचकर दिल भारी हो जाता है।",
+          "expected": "Sad",
+          "predicted": "Sad",
+          "example_type": "long",
+          "positive_labels": [
+            "disappointment",
+            "sadness"
+          ]
+        },
+        {
+          "text": "आज रात खाली घर बहुत अकेला लग रहा है।",
+          "expected": "Sad",
+          "predicted": "Sad",
+          "example_type": "short",
+          "positive_labels": [
+            "disappointment",
+            "sadness"
+          ]
+        },
+        {
+          "text": "योजना असफल हुई और मुझे दुख है लेकिन राहत है कि कोई घायल नहीं हुआ।",
+          "expected": "Sad",
+          "predicted": "Sad",
+          "example_type": "mixed",
+          "positive_labels": [
+            "sadness"
+          ]
+        },
+        {
+          "text": "खबर सुनते समय बाहर बारिश हो रही थी।",
+          "expected": "Sad",
+          "predicted": "Neutral",
+          "example_type": "ambiguous",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "जन्मदिन का कार्ड पूरे सप्ताह देर से आया।",
+          "expected": "Sad",
+          "predicted": "Neutral",
+          "example_type": "everyday",
+          "positive_labels": [
+            "excitement",
+            "neutral"
+          ]
+        },
+        {
+          "text": "यह गलत भुगतान है और मुझे अभी इसका समाधान चाहिए!",
+          "expected": "Angry",
+          "predicted": "Angry",
+          "example_type": "short",
+          "positive_labels": [
+            "annoyance",
+            "disappointment",
+            "disapproval"
+          ]
+        },
+        {
+          "text": "तीन बार अनुरोध करने के बाद भी जवाब न देना जानबूझकर अपमानजनक लग रहा है।",
+          "expected": "Angry",
+          "predicted": "Angry",
+          "example_type": "long",
+          "positive_labels": [
+            "annoyance"
+          ]
+        },
+        {
+          "text": "मैं ग्राहक सेवा पर नाराज़ हूँ लेकिन अपनी आवाज़ ऊँची नहीं करना चाहता।",
+          "expected": "Angry",
+          "predicted": "Angry",
+          "example_type": "mixed",
+          "positive_labels": [
+            "anger",
+            "annoyance",
+            "disapproval"
+          ]
+        },
+        {
+          "text": "तुमने कहा था कि तुम समय पर आओगे।",
+          "expected": "Angry",
+          "predicted": "Neutral",
+          "example_type": "ambiguous",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "ऑफिस के बाहर ताला लगाकर रखी साइकिल पर खरोंच आ गई।",
+          "expected": "Angry",
+          "predicted": "Neutral",
+          "example_type": "everyday",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "इस उड़ान में कुछ गलत हो जाए तो मैं कल्पना से डर जाता हूँ।",
+          "expected": "Fear",
+          "predicted": "Fear",
+          "example_type": "short",
+          "positive_labels": [
+            "fear"
+          ]
+        },
+        {
+          "text": "रात में अकेले अपरिचित स्टेशन की लंबी सड़क पर चलना मुझे असहज कर देता है।",
+          "expected": "Fear",
+          "predicted": "Angry",
+          "example_type": "long",
+          "positive_labels": [
+            "annoyance"
+          ]
+        },
+        {
+          "text": "इंटरव्यू के लिए उत्साहित हूँ लेकिन डर है कि मैं बोल नहीं पाऊँगा।",
+          "expected": "Fear",
+          "predicted": "Excited",
+          "example_type": "mixed",
+          "positive_labels": [
+            "excitement",
+            "fear",
+            "nervousness"
+          ]
+        },
+        {
+          "text": "खाली गलियारे से फिर वही आवाज़ आई।",
+          "expected": "Fear",
+          "predicted": "Neutral",
+          "example_type": "ambiguous",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "कृपया देख लेना कि गैस का बर्नर पूरी तरह बंद है।",
+          "expected": "Fear",
+          "predicted": "Neutral",
+          "example_type": "everyday",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "हमें राष्ट्रीय प्रतियोगिता के लिए चुन लिया गया है; विश्वास ही नहीं हो रहा!",
+          "expected": "Excited",
+          "predicted": "Unmapped",
+          "example_type": "short",
+          "positive_labels": [
+            "surprise"
+          ]
+        },
+        {
+          "text": "आज रात संगीत समारोह है और हर गीत नई यात्रा जैसा लग रहा है।",
+          "expected": "Excited",
+          "predicted": "Neutral",
+          "example_type": "long",
+          "positive_labels": [
+            "excitement",
+            "neutral"
+          ]
+        },
+        {
+          "text": "नया घर शुरू करने के लिए उत्साहित हूँ लेकिन परिवार से दूर जाने से डर लगता है।",
+          "expected": "Excited",
+          "predicted": "Excited",
+          "example_type": "mixed",
+          "positive_labels": [
+            "excitement",
+            "nervousness"
+          ]
+        },
+        {
+          "text": "टीम ने अभी अपने परिणाम भेजे हैं।",
+          "expected": "Excited",
+          "predicted": "Neutral",
+          "example_type": "ambiguous",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "पार्सल सिर्फ़ दस मिनट में पहुँचने वाला है!",
+          "expected": "Excited",
+          "predicted": "Neutral",
+          "example_type": "everyday",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "मैं शांत होकर बैठा हूँ और कंधों का तनाव धीरे-धीरे छोड़ रहा हूँ।",
+          "expected": "Calm",
+          "predicted": "Neutral",
+          "example_type": "long",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "इस सुबह झील का पानी बिलकुल शांत है।",
+          "expected": "Calm",
+          "predicted": "Neutral",
+          "example_type": "short",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "मैं शांत हूँ लेकिन यात्रा रद्द होने की खबर से निराश हूँ।",
+          "expected": "Calm",
+          "predicted": "Sad",
+          "example_type": "mixed",
+          "positive_labels": [
+            "disappointment"
+          ]
+        },
+        {
+          "text": "अपना समय लो; अभी हड़बड़ी करने की कोई ज़रूरत नहीं।",
+          "expected": "Calm",
+          "predicted": "Neutral",
+          "example_type": "ambiguous",
+          "positive_labels": [
+            "caring",
+            "neutral"
+          ]
+        },
+        {
+          "text": "मैंने चाय खत्म की, लैपटॉप बंद किया और खिड़की खोली।",
+          "expected": "Calm",
+          "predicted": "Neutral",
+          "example_type": "everyday",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "बैठक कल सुबह दस बजे शुरू होगी।",
+          "expected": "Neutral",
+          "predicted": "Neutral",
+          "example_type": "short",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "इस रिपोर्ट में बिक्री, संचालन और अनुमान—तीन मुख्य भाग हैं।",
+          "expected": "Neutral",
+          "predicted": "Neutral",
+          "example_type": "long",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "ट्रैफिक देखकर तय करूंगा कि जाना है या नहीं।",
+          "expected": "Neutral",
+          "predicted": "Neutral",
+          "example_type": "ambiguous",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "रेलगाड़ी देर से थी इसलिए मैं प्लेटफॉर्म दो पर इंतजार करता रहा।",
+          "expected": "Neutral",
+          "predicted": "Neutral",
+          "example_type": "everyday",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "दस्तावेज़ तैयार हो जाए तो मुझे भेज देना।",
+          "expected": "Neutral",
+          "predicted": "Neutral",
+          "example_type": "mixed",
+          "positive_labels": [
+            "neutral"
+          ]
+        }
+      ],
+      "evaluation_seconds": 0.524421
+    },
+    "Telugu": {
+      "sample_count": 35,
+      "accuracy": 0.2857142857142857,
+      "macro": {
+        "precision": 0.40306122448979587,
+        "recall": 0.2857142857142857,
+        "f1": 0.25165707308564456
+      },
+      "per_category": {
+        "Happy": {
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1": 0.33333333333333337,
+          "support": 5
+        },
+        "Sad": {
+          "precision": 0.25,
+          "recall": 0.2,
+          "f1": 0.22222222222222224,
+          "support": 5
+        },
+        "Angry": {
+          "precision": 0.3333333333333333,
+          "recall": 0.2,
+          "f1": 0.25,
+          "support": 5
+        },
+        "Fear": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285715,
+          "support": 5
+        },
+        "Excited": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        "Calm": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        "Neutral": {
+          "precision": 0.23809523809523808,
+          "recall": 1.0,
+          "f1": 0.3846153846153846,
+          "support": 5
+        },
+        "Unmapped": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "macro_definition": "Arithmetic mean of the seven VOXNOVA categories (Happy, Sad, Angry, Fear, Excited, Calm, Neutral). Calm and other zero-support categories are scored as zero when no predictions exist. Unmapped is excluded.",
+      "confusion_matrix": {
+        "Happy": {
+          "Happy": 1,
+          "Sad": 0,
+          "Angry": 0,
+          "Fear": 0,
+          "Excited": 0,
+          "Calm": 0,
+          "Neutral": 2,
+          "Unmapped": 2
+        },
+        "Sad": {
+          "Happy": 0,
+          "Sad": 1,
+          "Angry": 1,
+          "Fear": 0,
+          "Excited": 0,
+          "Calm": 0,
+          "Neutral": 2,
+          "Unmapped": 1
+        },
+        "Angry": {
+          "Happy": 0,
+          "Sad": 1,
+          "Angry": 1,
+          "Fear": 0,
+          "Excited": 0,
+          "Calm": 0,
+          "Neutral": 3,
+          "Unmapped": 0
+        },
+        "Fear": {
+          "Happy": 0,
+          "Sad": 0,
+          "Angry": 1,
+          "Fear": 2,
+          "Excited": 0,
+          "Calm": 0,
+          "Neutral": 2,
+          "Unmapped": 0
+        },
+        "Excited": {
+          "Happy": 0,
+          "Sad": 1,
+          "Angry": 0,
+          "Fear": 0,
+          "Excited": 0,
+          "Calm": 0,
+          "Neutral": 3,
+          "Unmapped": 1
+        },
+        "Calm": {
+          "Happy": 0,
+          "Sad": 1,
+          "Angry": 0,
+          "Fear": 0,
+          "Excited": 0,
+          "Calm": 0,
+          "Neutral": 4,
+          "Unmapped": 0
+        },
+        "Neutral": {
+          "Happy": 0,
+          "Sad": 0,
+          "Angry": 0,
+          "Fear": 0,
+          "Excited": 0,
+          "Calm": 0,
+          "Neutral": 5,
+          "Unmapped": 0
+        }
+      },
+      "unmapped_positive_label_counts": {
+        "admiration": 1,
+        "approval": 2,
+        "caring": 2,
+        "realization": 1
+      },
+      "records": [
+        {
+          "text": "ఈ ఏడాది కృషికి లభించిన పదోన్నతి గురించి నేను ఎంతో సంతోషంగా ఉన్నాను!",
+          "expected": "Happy",
+          "predicted": "Happy",
+          "example_type": "long",
+          "positive_labels": [
+            "joy"
+          ]
+        },
+        {
+          "text": "మీ ఊహించని సర్ప్రైజ్ పార్టీ నా సాయంత్రాన్ని మెరుగుపరిచింది.",
+          "expected": "Happy",
+          "predicted": "Neutral",
+          "example_type": "short",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "మేము చివరకు పర్వత శిఖరాన్ని చేరుకున్నాం; అందరూ నవ్వుతూ అరుస్తున్నారు.",
+          "expected": "Happy",
+          "predicted": "Neutral",
+          "example_type": "mixed",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "ఫోన్ చేయడానికి ముందు నేను భయపడినా మాట్లాడిన తర్వాత చాలా ఆనందంగా ఉంది.",
+          "expected": "Happy",
+          "predicted": "Unmapped",
+          "example_type": "ambiguous",
+          "positive_labels": []
+        },
+        {
+          "text": "అక్కడ ఉన్న చిన్న చాయాగృహం నా ఇష్టమైన మెనూ గుర్తించింది.",
+          "expected": "Happy",
+          "predicted": "Unmapped",
+          "example_type": "everyday",
+          "positive_labels": []
+        },
+        {
+          "text": "మేము కోల్పోయిన వారిని గురించిన ఆలోచనలు నన్ను చాలా విచారపరుస్తున్నాయి.",
+          "expected": "Sad",
+          "predicted": "Sad",
+          "example_type": "long",
+          "positive_labels": [
+            "disappointment",
+            "sadness"
+          ]
+        },
+        {
+          "text": "ఈ రాత్రి ఖాళీ గది నాకు అవిరళ ఒంటరితనం అనిపిస్తుంది.",
+          "expected": "Sad",
+          "predicted": "Angry",
+          "example_type": "short",
+          "positive_labels": [
+            "annoyance"
+          ]
+        },
+        {
+          "text": "పథకం విఫలం కావడం బాధగా ఉంది కానీ ఎవరూ గాయపడలేదు కాబట్టి ఉపశమనం ఉంది.",
+          "expected": "Sad",
+          "predicted": "Unmapped",
+          "example_type": "mixed",
+          "positive_labels": []
+        },
+        {
+          "text": "వార్త విన్నప్పుడు బయట వర్షం పడుతోంది.",
+          "expected": "Sad",
+          "predicted": "Neutral",
+          "example_type": "ambiguous",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "పుట్టినరోజు కార్డు ఒక వారం ఆలస్యంగా వచ్చింది.",
+          "expected": "Sad",
+          "predicted": "Neutral",
+          "example_type": "everyday",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "ఈ మొత్తం తప్పు మరియు ఇప్పుడే ఇది తొలగించాలి!",
+          "expected": "Angry",
+          "predicted": "Neutral",
+          "example_type": "short",
+          "positive_labels": [
+            "approval",
+            "realization",
+            "neutral"
+          ]
+        },
+        {
+          "text": "మూడు సార్లు అభ్యర్థించిన తర్వాత కూడా స్పందించకపోవడం ఉద్దేశపూర్వక అవమానంగా అనిపిస్తోంది.",
+          "expected": "Angry",
+          "predicted": "Angry",
+          "example_type": "long",
+          "positive_labels": [
+            "annoyance",
+            "disappointment"
+          ]
+        },
+        {
+          "text": "నేను కస్టమర్ సేవపై కోపంగా ఉన్నా అరవకుండా ఉండడానికి ప్రయత్నిస్తున్నాను.",
+          "expected": "Angry",
+          "predicted": "Sad",
+          "example_type": "mixed",
+          "positive_labels": [
+            "sadness"
+          ]
+        },
+        {
+          "text": "సమయానికి వస్తానని మీరు వాగ్దానం చేశారు.",
+          "expected": "Angry",
+          "predicted": "Neutral",
+          "example_type": "ambiguous",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "కార్యాలయం బయట బంధించి ఉన్న నా సైకిల్‌పై గీత పడింది.",
+          "expected": "Angry",
+          "predicted": "Neutral",
+          "example_type": "everyday",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "ఈ విమాన ప్రయాణంలో ఏదైనా తప్పు జరగవచ్చు అన్న భావన నాకు భయం కలిగిస్తోంది.",
+          "expected": "Fear",
+          "predicted": "Fear",
+          "example_type": "short",
+          "positive_labels": [
+            "fear",
+            "nervousness"
+          ]
+        },
+        {
+          "text": "రాత్రి అపరిచిత స్టేషన్‌లో ఒంటరిగా నడవడం నాకు అసౌకర్యంగా ఉంది.",
+          "expected": "Fear",
+          "predicted": "Angry",
+          "example_type": "long",
+          "positive_labels": [
+            "annoyance"
+          ]
+        },
+        {
+          "text": "ఇంటర్వ్యూకు నేను ఉత్సాహంగా ఉన్నా మాట్లాడలేనన్న భయంతో వణుకుతున్నాను.",
+          "expected": "Fear",
+          "predicted": "Fear",
+          "example_type": "mixed",
+          "positive_labels": [
+            "nervousness"
+          ]
+        },
+        {
+          "text": "ఖాళీ దారి నుండి మళ్లీ అదే శబ్దం వచ్చింది.",
+          "expected": "Fear",
+          "predicted": "Neutral",
+          "example_type": "ambiguous",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "గ్యాస్ బర్నర్ పూర్తిగా ఆగిపోయిందా అని ఒకసారి చూడండి.",
+          "expected": "Fear",
+          "predicted": "Neutral",
+          "example_type": "everyday",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "మేము జాతీయ కార్యక్రమానికి ఎంపికయ్యాం; నమ్మలేకపోతున్నాను!",
+          "expected": "Excited",
+          "predicted": "Unmapped",
+          "example_type": "short",
+          "positive_labels": []
+        },
+        {
+          "text": "ఈ రాత్రి కచేరి ప్రారంభమవుతోంది మరియు ప్రతి పాట కొత్త సాహసం అనిపిస్తుంది.",
+          "expected": "Excited",
+          "predicted": "Neutral",
+          "example_type": "long",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "కొత్త ఇంటిని ప్రారంభించడంలో ఉత్సాహంగా ఉన్నా కుటుంబాన్ని విడిచిపెట్టే బాధ ఉంది.",
+          "expected": "Excited",
+          "predicted": "Sad",
+          "example_type": "mixed",
+          "positive_labels": [
+            "sadness"
+          ]
+        },
+        {
+          "text": "టీం ఇప్పుడే ఫలితాలను పంపింది.",
+          "expected": "Excited",
+          "predicted": "Neutral",
+          "example_type": "ambiguous",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "పార్సెల్ ఇంకొంచెం క్షణాల్లో చేరుతుంది!",
+          "expected": "Excited",
+          "predicted": "Neutral",
+          "example_type": "everyday",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "నేను शांतంగా కూర్చుని భుజాలపై ఉన్న ఒత్తిడిని వదిలేస్తున్నాను.",
+          "expected": "Calm",
+          "predicted": "Neutral",
+          "example_type": "long",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "ఈ ఉదయం సరస్సు నీరు పూర్తిగా ప్రశాంతంగా ఉంది.",
+          "expected": "Calm",
+          "predicted": "Neutral",
+          "example_type": "short",
+          "positive_labels": [
+            "admiration",
+            "neutral"
+          ]
+        },
+        {
+          "text": "నేను ప్రశాంతంగా ఉన్నాను కానీ ప్రయాణాన్ని రద్దు చేసినందుకు నిరాశగా ఉన్నాను.",
+          "expected": "Calm",
+          "predicted": "Sad",
+          "example_type": "mixed",
+          "positive_labels": [
+            "disappointment"
+          ]
+        },
+        {
+          "text": "మీరు నెమ్మదిగా ఉండండి; తొందరపడాల్సిన అవసరం లేదు.",
+          "expected": "Calm",
+          "predicted": "Neutral",
+          "example_type": "ambiguous",
+          "positive_labels": [
+            "caring",
+            "neutral"
+          ]
+        },
+        {
+          "text": "నేను టీ తాగి ల్యాప్‌టాప్ మూసి కిటికీ తెరిచాను.",
+          "expected": "Calm",
+          "predicted": "Neutral",
+          "example_type": "everyday",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "సమావేశం రేపు ఉదయం పది గంటలకు ప్రారంభమవుతుంది.",
+          "expected": "Neutral",
+          "predicted": "Neutral",
+          "example_type": "short",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "రిపోర్టులో విక్రయాలు, కార్యకలాపాలు మరియు అంచనాలు అనే మూడు విభాగాలు ఉన్నాయి.",
+          "expected": "Neutral",
+          "predicted": "Neutral",
+          "example_type": "long",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "ట్రాఫిక్ ఆధారంగా నేను వెళ్లాలా వద్దా అని నిర్ణయిస్తాను.",
+          "expected": "Neutral",
+          "predicted": "Neutral",
+          "example_type": "ambiguous",
+          "positive_labels": [
+            "approval",
+            "neutral"
+          ]
+        },
+        {
+          "text": "రైలు ఆలస్యం అయింది కాబట్టి నేను రెండు ప్లాట్‌ఫారమ్‌లో వేచి ఉన్నాను.",
+          "expected": "Neutral",
+          "predicted": "Neutral",
+          "example_type": "everyday",
+          "positive_labels": [
+            "neutral"
+          ]
+        },
+        {
+          "text": "పత్రం సిద్ధమైతే దయచేసి నాకు పంపండి.",
+          "expected": "Neutral",
+          "predicted": "Neutral",
+          "example_type": "mixed",
+          "positive_labels": [
+            "caring",
+            "neutral"
+          ]
+        }
+      ],
+      "evaluation_seconds": 0.416816
+    }
+  },
+  "notes": {
+    "probabilities": "Raw sigmoid outputs; supplied model thresholds are applied, not calibrated confidence.",
+    "calm": "No original model label maps defensibly to Calm.",
+    "telugu": "Telugu is not listed among the model card's supported/training languages; these results are not evidence of general Telugu reliability."
+  },
+  "gpu_memory": {
+    "allocated_bytes": 1258914304,
+    "reserved_bytes": 1272971264,
+    "max_allocated_bytes": 1260831744
+  }
+}

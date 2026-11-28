@@ -1,48 +1,90 @@
-# VOXNOVA Roadmap
+# VOXNOVA Development Roadmap
 
-## Dashboard Liquid Glass
-- [x] Add floating glass and CTA reflections; verify mobile/desktop, reduced motion and unsupported-backdrop fallback
-- [x] Correct full-width layout, seamless background, separate waveform column and restrained card borders; verify responsive navigation
-- [x] Integrate Aceternity glass on homepage hero and selected cards only
-- [x] Verify desktop/mobile, navigation and unchanged Studio
+This roadmap distinguishes implemented functionality from integration and validation work that remains.
 
-## Studio audio output upgrade
-- [x] Premium player, real decoded waveform, metadata and honest animation states
-- [x] Verify real playback, seeking, volume, speed, download, regeneration and responsive/reduced-motion states
+## Completed work
 
-## Cinematic motion overhaul
-- [x] Session-only cinematic brand intro and reduced-motion alternative
-- [x] Shared page/scroll/navigation/control motion and animated dashboard signal
-- [x] Real playback frequency signal, emotion/translation/generation animation
-- [x] Microphone amplitude, duration, stop/cancel and preview transitions
-- [x] Desktop/mobile, both themes, OS/app reduced-motion, real speech playback and controlled microphone verification
+### Core application
 
-## Phase 1 — Core engine (done)
-- [x] Link ElevenLabs connection
-- [x] Server functions: analyze text (language detect, translate, emotion) via Lovable AI; synthesize speech via ElevenLabs
-- [x] Smart text input: word/char counts, TXT/DOCX upload, validation messages
-- [x] Translation preview: copy button, detected/target language display
-- [x] Emotion panel: emotion, confidence, category, prosody indicators
-- [x] Advanced audio controls: playback speed, volume, progress, download, regenerate, waveform
+- [x] React, TypeScript, TanStack Start, TanStack Router, and Vite application foundation.
+- [x] Dashboard, Speech Studio, My Voices, Speech History, Documents, Accessibility, Settings, and About routes.
+- [x] Smart text input with character and word counts.
+- [x] TXT and DOCX document input with text extraction.
+- [x] Language detection and multilingual translation interface.
+- [x] Translation preview and emotion-analysis presentation.
+- [x] Text-to-speech controls with playback, seeking, volume, speed, regeneration, and download.
+- [x] Real audio waveforms, reduced-motion behavior, and media playback state handling.
 
-## Premium UI transformation — Phase A (done)
-- [x] Dark-first design system: midnight navy, electric violet, cyan accent, thin borders
-- [x] Collapsible sidebar app shell (Dashboard, Studio, Voices, History, Documents, Accessibility, Settings) + mobile drawer
-- [x] Dashboard with bento grid, language cards, real voice summary, honest empty states
-- [x] Speech Studio moved to /studio: shimmer generate button, staged indeterminate loading, paste + drag-and-drop input, sonner notifications
-- [x] Audio player: real sample-based waveform with seek, copy link
-- [x] Documents page: TXT/DOCX upload, paragraph segmentation, read-aloud with progress, download
-- [x] Settings page: theme, text scale, high contrast, reduced motion (persisted)
-- [x] prefers-reduced-motion respected globally
+### VOXNOVA interface
 
-## Premium UI transformation — Phase B (next)
-- [ ] My Voices: real ElevenLabs voice cloning (create/preview/delete, consent-gated)
-- [x] Recording timer + live recording waveform on My Voices
+- [x] Dark-first responsive design system with light-theme support.
+- [x] Desktop sidebar and mobile navigation.
+- [x] Shared motion system with application and operating-system reduced-motion settings.
+- [x] Theme, text scale, high contrast, and motion preferences persisted locally.
+- [x] Microphone recording interface with consent controls, recording state, timer, and live waveform feedback.
+- [x] Document paragraph segmentation and read-aloud controls.
 
-## Phase 2 — Speech History page (anonymous, database-backed)
-- [ ] Enable Lovable Cloud, history table
-- [ ] History page: replay, download, delete, search/filter
+### Architecture and quality
 
-## Phase 3 — Extras
-- [ ] Synchronized word highlighting (ElevenLabs timestamps)
-- [ ] Pronunciation assistance
+- [x] Centralized FastAPI client in `src/lib/api.ts`.
+- [x] Backend-or-built-in speech selection in `src/lib/speech-service.ts`.
+- [x] Server-only built-in speech and AI gateway modules.
+- [x] Vitest configuration and initial routing, audio, emotion-motion, and motion-policy tests.
+
+## Current development
+
+### Backend integration
+
+- Complete and verify the separate FastAPI backend contract already represented in `src/lib/api.ts`.
+- Verify language detection, translation, emotion analysis, speech generation, voice management, and history operations against the backend.
+- Document backend request and response assumptions during integration testing.
+- Keep server credentials outside browser code and the public environment configuration.
+
+### Built-in engine
+
+- Validate the built-in server path independently of the optional FastAPI backend.
+- Maintain provider configuration in server-only modules.
+- Continue provider-level error handling and timeout behavior without changing the browser UI contract.
+
+### Voice management
+
+- [x] Uploaded and recorded voice interface with consent handling.
+- [ ] Complete persistent voice storage and backend voice-management operations.
+- [ ] Complete voice creation, preview, deletion, and user-safe voice-cloning workflows when supported by the configured provider.
+
+## Planned speech-history integration
+
+- Implement persistent anonymous or authenticated speech-history storage.
+- Add replay, download, delete, search, and filtering behavior for stored generations.
+- Define and test the associated backend authorization and retention policy.
+
+## Testing and evaluation
+
+- Expand unit coverage for API selection, service errors, and server-function behavior.
+- Add integration tests for FastAPI-backed speech operations and voice uploads.
+- Add browser tests for Studio generation, document reading, voice recording, and history workflows.
+- Verify reduced-motion, keyboard navigation, high contrast, text scaling, and screen-reader behavior.
+- Test English, Telugu, and Hindi workflows using representative production-approved test data.
+- Run production build and SSR smoke tests before each release.
+
+## Deployment preparation
+
+- Choose and document the production hosting platform.
+- Add provider-independent deployment configuration.
+- Configure server-only environment secrets in the deployment platform.
+- Configure frontend/backend CORS origins.
+- Add health checks and production startup validation.
+- Add application logging and operational error monitoring.
+- Add CI checks for formatting, linting, tests, and production builds.
+- Verify SSR behavior, static assets, downloads, and audio responses in production.
+
+## Future improvements
+
+- Synchronized word highlighting when provider audio-timestamp data is available.
+- Pronunciation assistance and pronunciation-model integration when a verified provider or local service exists.
+- Expanded multilingual voice options.
+- More detailed emotional-prosody controls.
+- Searchable and filterable speech history.
+- Offline handling and improved recovery states for unavailable providers.
+- Accessibility testing with assistive technologies.
+- Broader automated browser and cross-device coverage.
